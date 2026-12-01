@@ -1,6 +1,534 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPUレンタル価格ウォッチ</title></head>
-<body style="font-family:system-ui,-apple-system,'Hiragino Sans',sans-serif;padding:40px;color:#191919">
-<h1 style="font-size:20px">GPUレンタル価格ウォッチ</h1>
-<p>初回の実行待ちです。GitHub の Actions タブから「GPU価格 日報」→「Run workflow」で実行すると、このページが更新されます。</p>
-</body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUレンタル価格ウォッチ</title>
+<style>
+.gw{color-scheme:light;
+  --page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);--wash:rgba(11,11,11,.04);--chip:#efefef;
+  --c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;--c8:#ec4647;
+  --down:#2370cd;--up:#dc3c3d;--mid:#efefef;--strong:#fff;--warn:#fbb315}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .gw{color-scheme:dark;
+  --page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--wash:rgba(255,255,255,.05);--chip:#2a2a2a;
+  --c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;--c8:#eb6263;
+  --down:#519ced;--up:#eb6263;--mid:#383838;--strong:#fff}}
+:root[data-theme="dark"] .gw{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--wash:rgba(255,255,255,.05);--chip:#2a2a2a;
+  --c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;--c8:#eb6263;--down:#519ced;--up:#eb6263;--mid:#383838;--strong:#fff}
+body{margin:0}
+.gw{background:var(--page);color:var(--ink);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;font-size:14px;line-height:1.55;padding:20px clamp(12px,3vw,36px) 56px}
+.gw *{box-sizing:border-box}
+.gw [hidden]{display:none!important}
+.gw-wrap{max-width:1180px;margin:0 auto}
+.gw h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.01em}
+.gw-meta{color:var(--ink2);font-size:12.5px;margin:2px 0 16px}
+.gw h2{font-size:15px;margin:28px 0 10px;font-weight:650}
+.gw h2 small{font-weight:400;color:var(--ink2);font-size:12px;margin-left:8px}
+.gw-card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:16px 18px}
+.gw-banner{display:flex;gap:8px;align-items:center;border:1px solid var(--ring);border-left:4px solid var(--warn);background:var(--surface);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.gw-hero h3{font-size:clamp(20px,3.2vw,26px);line-height:1.3;margin:0 0 6px;font-weight:700}
+.gw-hero p{margin:0;color:var(--ink2)}
+.gw-temp{margin-top:16px}
+.gw-temp .bar{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px;background:var(--surface)}
+.gw-temp .bar span{display:block;height:100%}
+.gw-temp .lab{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.gw-temp .lab b{color:var(--ink);font-weight:650;margin-left:2px}
+.gw-level{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.gw-level::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lv3{background:#dc3c3d;color:#fff}.lv2{background:#fbb315;color:#0b0b0b}.lv0{background:#0aac23;color:#fff}
+.gw-algrp{font-size:12px;color:var(--ink2);margin:16px 0 4px;font-weight:600}
+summary.gw-algrp{cursor:pointer;font-weight:600}
+.gw-al{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 12px;border-radius:8px;border-left:4px solid var(--x);background:var(--wash);margin-top:6px;cursor:pointer}
+.gw-al:hover{background:var(--chip)}.gw-al:focus-visible{outline:2px solid var(--ink)}
+.gw-al .t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:650;font-size:13.5px}
+.gw-al .c{font-size:11px;font-weight:600;border:1px solid var(--ring);border-radius:999px;padding:0 7px;background:var(--surface)}
+.gw-al .b{margin-top:2px;color:var(--ink2);font-size:12.5px}
+.gw-err{margin-top:12px;font-size:12.5px;color:var(--ink)}
+.gw-reg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.gw-reg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gw-reg-tile{all:unset;box-sizing:border-box;display:block;border-radius:10px;padding:10px 12px;cursor:pointer}
+.gw-reg-tile:focus-visible{outline:2px solid var(--ink)}
+.gw-reg-tile .g{font-size:12.5px;font-weight:650}
+.gw-reg-tile .x{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.gw-reg-tile .s{font-size:11.5px}
+.gw-reg-read{margin-top:14px;font-size:14px}
+.gw-reg-read b{font-size:15px}
+.gw-reg-read p{margin:4px 0 0;color:var(--ink2);font-size:13px}
+.gw-err::before{content:"⚠ ";color:var(--warn)}
+/* GPUカード */
+.gw-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+.gw-gpu{display:flex;flex-direction:column;gap:10px}
+.gw-gpu header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gw-gpu header b{font-size:20px;font-weight:700}
+.gw-trend{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--ring);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.gw-trend i{font-style:normal;font-size:10px}
+.t-down i{color:var(--down)} .t-up i{color:var(--up)} .t-flat i{color:var(--ink2)}
+.gw-cheap{font-size:12px;color:var(--ink2)}
+.gw-cheap b{display:block;color:var(--ink);font-size:24px;font-weight:650;line-height:1.2}
+.gw-cheap em{font-style:normal;color:var(--ink);margin-left:6px;font-size:13px}
+.gw-rows{display:flex;flex-direction:column;border-top:1px solid var(--grid)}
+.gw-row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px minmax(0,1fr) auto 52px;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--grid);cursor:pointer;border-radius:6px}
+.gw-row:hover,.gw-row:focus-visible{background:var(--wash)}
+.gw-row:focus-visible{outline:2px solid var(--c1);outline-offset:1px}
+.gw-row[aria-current="true"]{background:var(--chip)}
+.gw-key{display:block;width:12px;border-top:3px solid;border-radius:2px}
+.gw-row .nm{font-size:12.5px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.gw-row .nm small{display:block;color:var(--ink2);font-size:11px}
+.gw-row .px{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;font-size:13px}
+.gw-row .px small{display:block;font-weight:400;font-size:11.5px}
+.dn{color:var(--ink)} .dn::before{content:"▼";color:var(--down);font-size:9px;margin-right:2px}
+.up{color:var(--ink)} .up::before{content:"▲";color:var(--up);font-size:9px;margin-right:2px}
+/* 変化マップ */
+.gw-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ring);border-radius:9px;overflow:hidden;background:var(--surface)}
+.gw-seg button{font:inherit;font-size:12.5px;color:var(--ink2);background:transparent;border:0;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.gw-seg button[aria-pressed="true"]{color:var(--ink);background:var(--chip);font-weight:600}
+.gw-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.gw-heat{overflow-x:auto}
+.gw-heat table{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}
+.gw-heat th{font-size:12px;color:var(--ink2);font-weight:500;padding:4px 6px;text-align:center;white-space:nowrap}
+.gw-heat th.rh{text-align:left;width:30%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.3}
+.gw-heat td{padding:0}
+.gw-cell{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:10px 2px;border-radius:7px;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.gw-cell:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.gw-cell[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.gw-cell.na{color:var(--ink2);font-weight:400;cursor:default;background:transparent}
+.gw-scale{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--ink2)}
+.gw-scale span{display:inline-block;padding:2px 7px;border-radius:5px;color:var(--ink)}
+/* 詳細 */
+.gw-detail header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.gw-detail header h3{margin:0;font-size:16px;font-weight:650}
+.gw-explain{margin:10px 0 4px;font-size:13.5px}
+.gw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0 6px}
+.gw-kpi{border:1px solid var(--grid);border-radius:10px;padding:8px 10px}
+.gw-kpi .k{font-size:11.5px;color:var(--ink2)}
+.gw-kpi .v{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.gw-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2);margin:6px 0 2px}
+.gw-legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.gw-chart{position:relative;margin-top:4px}
+.gw-chart svg{display:block;width:100%;height:280px;overflow:visible}
+.gw-sub{font-size:13px;font-weight:600;margin:22px 0 2px}
+.gw-tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--ring);border-radius:9px;padding:8px 10px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);min-width:150px;display:none;z-index:2}
+.gw-tip .d{color:var(--ink2);margin-bottom:4px}
+.gw-tip .r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.gw-tip .r i{width:12px;border-top:2px solid}
+.gw-tip .r b{font-variant-numeric:tabular-nums;font-weight:650}
+.gw-tip .r span{color:var(--ink2)}
+/* 見方・表 */
+.gw details summary{cursor:pointer;font-weight:600}
+.gw dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0 0;font-size:13px}
+.gw dt{font-weight:600}.gw dd{margin:0;color:var(--ink2)}
+.gw-table{overflow-x:auto;margin-top:12px}
+.gw-table table{border-collapse:collapse;width:100%;font-size:12.5px}
+.gw-table th{color:var(--ink2);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--axis);white-space:nowrap}
+.gw-table th:nth-child(-n+2),.gw-table td:nth-child(-n+2){text-align:left}
+.gw-table td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gw-table tbody tr{cursor:pointer}.gw-table tbody tr:hover{background:var(--wash)}
+.gw-table tr.stale td{color:var(--ink2)}
+.gw-pill{display:inline-block;font-size:10.5px;border:1px solid var(--ring);border-radius:999px;padding:0 6px;margin-left:6px;color:var(--ink)}
+.gw-foot{color:var(--ink2);font-size:12px;margin-top:24px}
+@media (max-width:520px){.gw-cell{font-size:12px;padding:9px 1px}.gw-heat th{font-size:11.5px;padding:4px 2px}.gw-hero h3{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="gw"><div class="gw-wrap">
+  <h1>GPUレンタル価格ウォッチ</h1>
+  <div class="gw-meta" id="gw-meta"></div>
+  <div class="gw-banner" id="gw-mock" hidden><span aria-hidden="true">⚠</span><span>サンプル表示：架空のデータです（実際の価格ではありません）</span></div>
+  <div class="gw-banner" id="gw-jserr" hidden></div>
+
+  <section class="gw-card gw-hero" id="gw-hero" aria-labelledby="gw-head">
+    <span class="gw-level" id="gw-level"></span>
+    <h3 id="gw-head"></h3><p id="gw-subline"></p>
+    <div id="gw-alerts"></div>
+    <div class="gw-temp" id="gw-temp"></div>
+      </section>
+
+  <h2 id="gw-regime-h">世代間の読み<small>GPUごとの7日前比（事業者の中央値）の組み合わせから自動判定</small></h2>
+  <section class="gw-card" id="gw-regime"></section>
+
+  <h2 id="gw-cards-h">GPU別の状況<small>行を押すと下に詳細</small></h2>
+  <div class="gw-cards" id="gw-cards"></div>
+
+  <h2 id="gw-heat-h">どこが動いたか<small>色が濃いほど大きく動いた（青＝値下がり・赤＝値上がり）</small></h2>
+  <div class="gw-card">
+    <div class="gw-tools"><span class="gw-seg" id="gw-metric">
+      <button data-v="d1" aria-pressed="false">前日比</button><button data-v="d7" aria-pressed="true">7日前比</button><button data-v="d28" aria-pressed="false">28日前比</button><button data-v="gap" aria-pressed="false">移動平均の乖離</button>
+    </span></div>
+    <div class="gw-heat" id="gw-heat"></div>
+    <div class="gw-scale" id="gw-scale"></div>
+  </div>
+
+  <h2 id="gw-detail-h">詳しく見る</h2>
+  <section class="gw-card gw-detail" id="gw-detail">
+    <header><h3 id="gw-dtitle"></h3><span id="gw-dtrend"></span></header>
+    <p class="gw-explain" id="gw-explain"></p>
+    <div class="gw-kpis" id="gw-kpis"></div>
+    <div class="gw-tools" style="margin:12px 0 0"><span class="gw-seg" id="gw-range">
+      <button data-v="30" aria-pressed="false">30日</button><button data-v="90" aria-pressed="true">90日</button><button data-v="100000" aria-pressed="false">全期間</button>
+    </span></div>
+    <div class="gw-legend" id="gw-legA"></div>
+    <div class="gw-chart" id="gw-chartA"><svg role="img"></svg><div class="gw-tip"></div></div>
+    <div class="gw-sub" id="gw-subB"></div>
+    <div class="gw-legend" id="gw-legB"></div>
+    <div class="gw-chart" id="gw-chartB"><svg role="img"></svg><div class="gw-tip"></div></div>
+  </section>
+
+  <h2>この画面の見方</h2>
+  <details class="gw-card"><summary>用語と判定のしかた</summary>
+    <dl>
+      <dt>日次値</dt><dd>1日（日本時間<span class="gw-hr"></span>時締めの24時間）の価格。Nebius・AWSは24時間の平均、Vast.ai・Azure・RunPodは毎朝の取得値。単位はUSD/GPU時</dd>
+      <dt>7日線・28日線</dt><dd>日次値の7日・28日移動平均。7日線が28日線より下なら、短期的に安くなっている</dd>
+      <dt>乖離</dt><dd>7日線 ÷ 28日線 − 1</dd>
+      <dt>下落基調／上昇基調</dt><dd>7日線が28日線より<span class="gw-band"></span>%以上低く、かつ7日線が1週間前より下がっていれば「下落基調」（上昇は逆）。それ以外は「横ばい」</dd>
+      <dt>同時多発</dt><dd>2事業者以上・3つ以上の「事業者×GPU」で、同時に7日前比が大きく動いた状態</dd>
+      <dt>スポット／割込み入札</dt><dd>余った容量を安く貸す枠。途中で止められることがある。長期契約やオンデマンド定価とは別の市場</dd>
+      <dt>Vast.ai の中央値</dt><dd>出品価格の中央値（8GPUの出品は8票）。出品者の顔ぶれでも動くので、供給GPU数と合わせて見る</dd>
+    </dl>
+  </details>
+
+  <h2>すべての系列</h2>
+  <details class="gw-card" id="gw-all"><summary>一覧を開く（地域別・統計量別を含む）</summary>
+    <div class="gw-tools" style="margin-top:12px"><span class="gw-seg" id="gw-scope"><button data-v="main" aria-pressed="true">代表系列</button><button data-v="all" aria-pressed="false">すべて</button><button data-v="flag" aria-pressed="false">注目のみ</button></span></div>
+    <div class="gw-table"><table><thead><tr><th>GPU</th><th>系列</th><th>当日</th><th>前日比</th><th>7日前比</th><th>28日前比</th><th>7日線</th><th>7日線の週間変化</th><th>28日線</th><th>乖離</th></tr></thead><tbody id="gw-tbody"></tbody></table></div>
+  </details>
+  <div class="gw-foot" id="gw-foot"></div>
+</div></div>
+<script id="gw-data" type="application/json">{"rday":"2026-12-01","generated":"2026-12-01 17:17 JST","hour":8,"mock":false,"gpus":["H100","H200","B200","B300"],"kindOrder":["Nebius スポット","AWS スポット","Azure スポット","Vast.ai オンデマンド","Vast.ai 割込み入札","RunPod 割込み入札","RunPod オンデマンド","Azure オンデマンド"],"headline":"Nebius B300 スポット（eu-west2）：前日比 +89.5%","subline":"今日の新規・悪化アラート 10件","errors":{},"trendBand":0.05,"level":3,"levelLabel":"要警戒","regime":{"per":[["H100",-0.3813],["H200",-0.2951],["B200",0.0862],["B300",-0.429]],"state":{"H100":"down","H200":"down","B200":"flat","B300":"down"},"code":"neutral","title":"世代間で目立った偏りなし","text":"","extra":"","threshold":0.1},"alerts":[{"key":"nebius|B300|eu-west2|spot|price|gpu-b300-sxm","series":"nebius|B300|eu-west2|spot|price|gpu-b300-sxm","level":3,"eff":3,"status":"new","days":1,"title":"Nebius B300 スポット（eu-west2）","body":"前日比 +89.5%・28日前比 −47.7%・7日前比 −23.0%・定価比 52.4%（50%を突破）","price":4.9819},{"key":"nebius|B300|uk-south1|spot|price|gpu-b300-sxm","series":"nebius|B300|uk-south1|spot|price|gpu-b300-sxm","level":3,"eff":3,"status":"new","days":1,"title":"Nebius B300 スポット（uk-south1）","body":"前日比 −47.2%・7日前比 −42.9%・28日前比 −73.0%","price":2.2653},{"key":"nebius|H200|eu-west1|spot|price|gpu-h200-sxm","series":"nebius|H200|eu-west1|spot|price|gpu-h200-sxm","level":3,"eff":3,"status":"new","days":1,"title":"Nebius H200 スポット（eu-west1）","body":"28日前比 −58.1%","price":1.0768},{"key":"nebius|B300|us-north1|spot|price|gpu-b300-sxm","series":"nebius|B300|us-north1|spot|price|gpu-b300-sxm","level":3,"eff":3,"status":"new","days":1,"title":"Nebius B300 スポット（us-north1）","body":"前日比 +45.9%・7日前比 −37.1%・28日前比 −50.9%","price":3.875},{"key":"nebius|B200|me-west1|spot|price|gpu-b200-sxm-a","series":"nebius|B200|me-west1|spot|price|gpu-b200-sxm-a","level":3,"eff":3,"status":"new","days":1,"title":"Nebius B200 スポット（me-west1）","body":"前日比 +47.6%","price":3.3042},{"key":"nebius|H200|eu-north2|spot|price|gpu-h200-sxm","series":"nebius|H200|eu-north2|spot|price|gpu-h200-sxm","level":3,"eff":3,"status":"new","days":1,"title":"Nebius H200 スポット（eu-north2）","body":"7日前比 −44.2%","price":0.8588},{"key":"nebius|H100|eu-north1|spot|price|gpu-h100-sxm","series":"nebius|H100|eu-north1|spot|price|gpu-h100-sxm","level":3,"eff":3,"status":"new","days":1,"title":"Nebius H100 スポット（eu-north1）","body":"7日前比 −38.1%","price":0.8201},{"key":"nebius|H200|us-central1|spot|price|gpu-h200-sxm","series":"nebius|H200|us-central1|spot|price|gpu-h200-sxm","level":3,"eff":3,"status":"new","days":1,"title":"Nebius H200 スポット（us-central1）","body":"7日前比 −36.5%・前日比 +26.2%・28日前比 −31.9%","price":1.1338},{"key":"nebius|H200|eu-north1|spot|price|gpu-h200-sxm","series":"nebius|H200|eu-north1|spot|price|gpu-h200-sxm","level":2,"eff":2,"status":"new","days":1,"title":"Nebius H200 スポット（eu-north1）","body":"7日前比 −25.0%・28日前比 −35.7%","price":1.2258},{"key":"nebius|B200|us-central1|spot|price|gpu-b200-sxm","series":"nebius|B200|us-central1|spot|price|gpu-b200-sxm","level":2,"eff":2,"status":"new","days":1,"title":"Nebius B200 スポット（us-central1）","body":"前日比 +18.6%","price":3.0979}],"series":[{"key":"nebius|B200|me-west1|spot|price|gpu-b200-sxm-a","gpu":"B200","src":"Nebius","kind":"Nebius スポット","label":"Nebius B200 スポット（me-west1）","short":"Nebius スポット（me-west1）","statLabel":"","region":"me-west1","tier":"spot","main":false,"report":true,"cur":3.3042,"d1":0.4763,"d7":0.0924,"d28":-0.1226,"ma7":2.9637,"ma28":3.9705,"ma7w":-0.4074,"gap":-0.2536,"n":null,"nd7":null,"pctList":0.3887,"where":"me-west1","flags":["d1"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[2.7274,3.7658,3.7486,5.787,4.9333,7.575,7.025,2.0135,2.6708,2.1736,1.8985,2.181,5.0583,2.8986,3.1083,4.3486,5.2,4.75,3.5497,4.4194,9.7875,4.2753,3.0247,3.401,3.4187,3.3486,2.5167,2.5188,2.2382,3.3042],"m7":[null,null,3.4139,4.0072,4.1924,4.7562,5.0803,4.9783,4.8219,4.5969,4.0414,3.6482,3.2887,2.6992,2.8556,3.0953,3.5276,3.935,4.1305,4.0392,5.0234,5.1901,5.0009,4.7439,4.5538,4.525,4.2532,3.2148,2.9238,2.9637],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,3.8898,3.8377,3.8696,3.9479,3.9924,3.9691,3.9916,4.2676,4.268,4.2139,4.18,4.1496,4.1188,4.0595,4.0044,3.987,3.9705],"spark":[3.4139,4.0072,4.1924,4.7562,5.0803,4.9783,4.8219,4.5969,4.0414,3.6482,3.2887,2.6992,2.8556,3.0953,3.5276,3.935,4.1305,4.0392,5.0234,5.1901,5.0009,4.7439,4.5538,4.525,4.2532,3.2148,2.9238,2.9637],"order":2},{"key":"nebius|B200|us-central1|spot|price|gpu-b200-sxm","gpu":"B200","src":"Nebius","kind":"Nebius スポット","label":"Nebius B200 スポット（us-central1）","short":"Nebius スポット（us-central1）","statLabel":"","region":"us-central1","tier":"spot","main":false,"report":true,"cur":3.0979,"d1":0.1864,"d7":0.0862,"d28":-0.1311,"ma7":3.262,"ma28":3.3016,"ma7w":0.1717,"gap":-0.012,"n":null,"nd7":null,"pctList":0.3645,"where":"us-central1","flags":["d1"],"cross":null,"stale":false,"trend":"flat","start":"2026-11-02","v":[5.0905,3.5653,5.5458,6.2403,7.0,3.7437,4.3813,2.7426,1.9049,2.119,1.699,2.2343,4.4521,3.174,2.7063,2.1792,2.9833,3.3997,3.9677,2.1907,2.0885,2.0063,2.8521,3.7451,2.7521,3.3899,3.1667,4.0708,2.6113,3.0979],"m7":[null,null,4.7339,5.1105,5.4884,5.1976,5.081,4.7456,4.5084,4.0188,3.3701,2.6892,2.7904,2.618,2.6128,2.652,2.7754,3.0184,3.266,2.943,2.7879,2.6879,2.784,2.8929,2.8003,2.7178,2.8572,3.1404,3.2269,3.262],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,3.8495,3.7733,3.6736,3.633,3.6201,3.6384,3.566,3.4956,3.4279,3.4029,3.4171,3.3905,3.3905,3.3822,3.4068,3.3183,3.3016],"spark":[4.7339,5.1105,5.4884,5.1976,5.081,4.7456,4.5084,4.0188,3.3701,2.6892,2.7904,2.618,2.6128,2.652,2.7754,3.0184,3.266,2.943,2.7879,2.6879,2.784,2.8929,2.8003,2.7178,2.8572,3.1404,3.2269,3.262],"order":2},{"key":"nebius|B300|eu-west2|spot|price|gpu-b300-sxm","gpu":"B300","src":"Nebius","kind":"Nebius スポット","label":"Nebius B300 スポット（eu-west2）","short":"Nebius スポット（eu-west2）","statLabel":"","region":"eu-west2","tier":"spot","main":false,"report":true,"cur":4.9819,"d1":0.8951,"d7":-0.2298,"d28":-0.4768,"ma7":4.9358,"ma28":6.7081,"ma7w":-0.3711,"gap":-0.2642,"n":null,"nd7":null,"pctList":0.5244,"where":"eu-west2","flags":["d1","d7","d28","ratio"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[6.1825,9.5222,11.4147,8.8937,11.9854,7.3438,4.3194,5.125,5.2313,10.6292,10.4979,7.0083,5.374,5.1,1.956,3.4565,5.3703,6.4823,8.751,10.2635,12.2188,5.3875,6.4688,10.3896,7.5562,3.3354,4.0938,1.5648,2.6288,4.9819],"m7":[null,null,9.0398,9.0033,9.5997,9.2237,8.5231,8.372,7.759,7.6468,7.876,7.165,6.8836,6.9951,6.5424,6.2888,5.5376,4.9639,5.2129,5.9114,6.9283,7.4186,7.8489,8.5659,8.7193,7.9457,7.0643,5.5423,5.1482,4.9358],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,7.7591,7.3722,7.1275,7.0241,6.994,7.0865,7.2454,7.4822,7.387,7.347,7.4738,7.4771,7.3178,7.1984,6.9972,6.8703,6.7081],"spark":[9.0398,9.0033,9.5997,9.2237,8.5231,8.372,7.759,7.6468,7.876,7.165,6.8836,6.9951,6.5424,6.2888,5.5376,4.9639,5.2129,5.9114,6.9283,7.4186,7.8489,8.5659,8.7193,7.9457,7.0643,5.5423,5.1482,4.9358],"order":3},{"key":"nebius|B300|uk-south1|spot|price|gpu-b300-sxm","gpu":"B300","src":"Nebius","kind":"Nebius スポット","label":"Nebius B300 スポット（uk-south1）","short":"Nebius スポット（uk-south1）","statLabel":"","region":"uk-south1","tier":"spot","main":false,"report":true,"cur":2.2653,"d1":-0.4717,"d7":-0.429,"d28":-0.7297,"ma7":3.8218,"ma28":6.2743,"ma7w":-0.5952,"gap":-0.3909,"n":null,"nd7":null,"pctList":0.2385,"where":"uk-south1","flags":["d1","d7","d28"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[3.7547,8.3816,9.3775,8.1469,8.8219,8.8373,5.6375,3.4958,4.241,7.9472,6.9247,5.8767,4.1156,3.6062,2.0149,3.7937,7.3368,11.5458,13.1729,13.2812,10.7812,6.0063,3.9674,6.4931,5.39,3.2336,2.9104,2.1729,4.2875,2.2653],"m7":[null,null,7.1713,7.4152,7.6965,7.8866,7.5653,7.5284,6.9368,6.7325,6.5579,6.1372,5.4626,5.1725,4.9609,4.897,4.8098,5.47,6.5123,7.8217,8.8467,9.4169,9.4417,9.3211,8.4417,7.0218,5.5403,4.3105,4.065,3.8218],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,6.3689,6.0786,5.9358,6.0182,6.3253,6.6857,7.0155,7.1948,7.1408,7.0028,6.9816,6.9179,6.7762,6.633,6.4738,6.4928,6.2743],"spark":[7.1713,7.4152,7.6965,7.8866,7.5653,7.5284,6.9368,6.7325,6.5579,6.1372,5.4626,5.1725,4.9609,4.897,4.8098,5.47,6.5123,7.8217,8.8467,9.4169,9.4417,9.3211,8.4417,7.0218,5.5403,4.3105,4.065,3.8218],"order":3},{"key":"nebius|B300|us-north1|spot|price|gpu-b300-sxm","gpu":"B300","src":"Nebius","kind":"Nebius スポット","label":"Nebius B300 スポット（us-north1）","short":"Nebius スポット（us-north1）","statLabel":"","region":"us-north1","tier":"spot","main":false,"report":true,"cur":3.875,"d1":0.459,"d7":-0.3712,"d28":-0.5086,"ma7":4.8194,"ma28":5.7398,"ma7w":-0.3445,"gap":-0.1603,"n":null,"nd7":null,"pctList":0.4079,"where":"us-north1","flags":["d1","d7","d28"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[2.2975,7.8863,5.9906,4.9479,7.1625,7.6406,5.0325,4.3812,5.2938,5.9208,6.8394,5.8565,5.325,3.9746,3.5713,3.5754,6.7667,6.1556,8.6046,8.615,9.3838,5.7777,6.1621,11.4963,5.2025,3.4424,4.9813,2.0825,2.6559,3.875],"m7":[null,null,5.3915,5.2806,5.657,5.9876,5.8511,6.1488,5.7785,5.7685,6.0387,5.8521,5.5213,5.3702,5.2545,5.009,5.1298,5.0321,5.4247,5.8947,6.6675,6.9827,7.3522,8.0279,7.8917,7.1542,6.6351,5.5921,5.1461,4.8194],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,5.6107,5.4747,5.356,5.439,5.4788,5.6433,5.7919,5.9629,5.9545,5.9635,6.1941,6.1544,6.0501,6.0105,5.8702,5.883,5.7398],"spark":[5.3915,5.2806,5.657,5.9876,5.8511,6.1488,5.7785,5.7685,6.0387,5.8521,5.5213,5.3702,5.2545,5.009,5.1298,5.0321,5.4247,5.8947,6.6675,6.9827,7.3522,8.0279,7.8917,7.1542,6.6351,5.5921,5.1461,4.8194],"order":3},{"key":"nebius|H100|eu-north1|spot|price|gpu-h100-sxm","gpu":"H100","src":"Nebius","kind":"Nebius スポット","label":"Nebius H100 スポット（eu-north1）","short":"Nebius スポット（eu-north1）","statLabel":"","region":"eu-north1","tier":"spot","main":false,"report":true,"cur":0.8201,"d1":0.0371,"d7":-0.3813,"d28":0.0292,"ma7":1.1594,"ma28":1.3699,"ma7w":-0.3063,"gap":-0.1537,"n":null,"nd7":null,"pctList":0.1823,"where":"eu-north1","flags":["d7"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[0.79,0.7969,0.905,1.0958,1.0344,0.8294,0.794,0.7977,0.7933,1.0473,1.3185,1.7262,2.3075,1.8518,2.1078,1.9331,1.9946,2.1058,2.0542,1.674,0.9923,1.5524,1.3255,1.99,1.6714,1.1399,0.8942,0.809,0.7908,0.8201],"m7":[null,null,0.8306,0.8969,0.9244,0.9086,0.8922,0.8933,0.8928,0.9131,0.9449,1.0438,1.2549,1.406,1.5932,1.756,1.8913,2.0038,2.0507,1.9602,1.8374,1.758,1.6712,1.6706,1.6085,1.4779,1.3665,1.3403,1.2316,1.1594],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,1.1491,1.213,1.258,1.3014,1.3461,1.3833,1.3979,1.3785,1.3864,1.3838,1.4091,1.4195,1.4088,1.3897,1.369,1.369,1.3699],"spark":[0.8306,0.8969,0.9244,0.9086,0.8922,0.8933,0.8928,0.9131,0.9449,1.0438,1.2549,1.406,1.5932,1.756,1.8913,2.0038,2.0507,1.9602,1.8374,1.758,1.6712,1.6706,1.6085,1.4779,1.3665,1.3403,1.2316,1.1594],"order":0},{"key":"nebius|H200|eu-north1|spot|price|gpu-h200-sxm","gpu":"H200","src":"Nebius","kind":"Nebius スポット","label":"Nebius H200 スポット（eu-north1）","short":"Nebius スポット（eu-north1）","statLabel":"","region":"eu-north1","tier":"spot","main":false,"report":true,"cur":1.2258,"d1":0.0292,"d7":-0.25,"d28":-0.3573,"ma7":1.4712,"ma28":1.8611,"ma7w":-0.3374,"gap":-0.2095,"n":null,"nd7":null,"pctList":0.227,"where":"eu-north1","flags":["d7","d28"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[2.3632,1.9073,2.2113,2.0996,1.6228,1.0596,2.1431,1.1281,1.3974,1.4726,0.9509,1.5633,3.471,2.65,2.34,2.1612,2.0452,2.1357,3.9101,2.0193,1.7852,2.0117,1.6343,2.0779,1.6542,1.6875,1.2144,1.2475,1.191,1.2258],"m7":[null,null,2.1606,2.1454,2.0408,1.8773,1.9153,1.7388,1.666,1.5605,1.3964,1.3879,1.7323,1.8048,1.9779,2.087,2.1688,2.3381,2.6733,2.4659,2.3424,2.2955,2.2202,2.2249,2.1561,1.8386,1.7236,1.6468,1.5296,1.4712],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,1.86,1.892,1.9088,1.9169,1.929,2.0333,2.0326,2.0208,2.0204,2.0036,2.0067,1.9926,1.9809,1.9525,1.9273,1.8854,1.8611],"spark":[2.1606,2.1454,2.0408,1.8773,1.9153,1.7388,1.666,1.5605,1.3964,1.3879,1.7323,1.8048,1.9779,2.087,2.1688,2.3381,2.6733,2.4659,2.3424,2.2955,2.2202,2.2249,2.1561,1.8386,1.7236,1.6468,1.5296,1.4712],"order":1},{"key":"nebius|H200|eu-north2|spot|price|gpu-h200-sxm","gpu":"H200","src":"Nebius","kind":"Nebius スポット","label":"Nebius H200 スポット（eu-north2）","short":"Nebius スポット（eu-north2）","statLabel":"","region":"eu-north2","tier":"spot","main":false,"report":true,"cur":0.8588,"d1":0.0547,"d7":-0.4422,"d28":0.087,"ma7":1.0095,"ma28":0.8964,"ma7w":0.0134,"gap":0.1262,"n":null,"nd7":null,"pctList":0.159,"where":"eu-north2","flags":["d7"],"cross":null,"stale":false,"trend":"up","start":"2026-11-02","v":[0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.8033,0.9236,1.018,1.1087,1.5396,1.3747,0.9483,1.2452,0.9199,0.9055,0.8142,0.8588],"m7":[null,null,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.7919,0.811,0.8436,0.8891,0.9962,1.0797,1.1023,1.1654,1.1649,1.1488,1.1068,1.0095],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,0.79,0.79,0.79,0.79,0.79,0.7907,0.7973,0.8079,0.8215,0.8527,0.8745,0.8775,0.8916,0.8926,0.8931,0.894,0.8964],"spark":[0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.7919,0.811,0.8436,0.8891,0.9962,1.0797,1.1023,1.1654,1.1649,1.1488,1.1068,1.0095],"order":1},{"key":"nebius|H200|eu-west1|spot|price|gpu-h200-sxm","gpu":"H200","src":"Nebius","kind":"Nebius スポット","label":"Nebius H200 スポット（eu-west1）","short":"Nebius スポット（eu-west1）","statLabel":"","region":"eu-west1","tier":"spot","main":false,"report":true,"cur":1.0768,"d1":-0.0754,"d7":-0.1161,"d28":-0.5808,"ma7":1.3778,"ma28":1.8436,"ma7w":-0.0957,"gap":-0.2527,"n":null,"nd7":null,"pctList":0.1994,"where":"eu-west1","flags":["d28"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[1.6571,2.5688,2.2597,3.1969,2.561,1.4899,1.7666,2.0019,3.5282,2.8894,1.0318,1.3023,2.388,2.4835,1.9501,2.4613,2.2961,1.9801,1.7937,1.4435,0.9115,1.0224,1.2182,1.7018,1.4456,1.6046,1.2375,1.4134,1.1646,1.0768],"m7":[null,null,2.1618,2.4206,2.4487,2.2889,2.2143,2.2635,2.4006,2.4906,2.1813,2.0014,2.1297,2.2321,2.2248,2.0723,1.9876,2.123,2.1933,2.0583,1.8337,1.7012,1.5236,1.4387,1.3624,1.3354,1.3059,1.3776,1.398,1.3778],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,2.2232,2.205,2.221,2.2254,2.2118,2.1898,2.1525,2.0934,2.0447,2.0088,1.996,1.974,1.9598,1.933,1.9145,1.8969,1.8436],"spark":[2.1618,2.4206,2.4487,2.2889,2.2143,2.2635,2.4006,2.4906,2.1813,2.0014,2.1297,2.2321,2.2248,2.0723,1.9876,2.123,2.1933,2.0583,1.8337,1.7012,1.5236,1.4387,1.3624,1.3354,1.3059,1.3776,1.398,1.3778],"order":1},{"key":"nebius|H200|us-central1|spot|price|gpu-h200-sxm","gpu":"H200","src":"Nebius","kind":"Nebius スポット","label":"Nebius H200 スポット（us-central1）","short":"Nebius スポット（us-central1）","statLabel":"","region":"us-central1","tier":"spot","main":false,"report":true,"cur":1.1338,"d1":0.2617,"d7":-0.3653,"d28":-0.3192,"ma7":1.5492,"ma28":2.0445,"ma7w":-0.33,"gap":-0.2423,"n":null,"nd7":null,"pctList":0.21,"where":"us-central1","flags":["d1","d7","d28"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[4.0839,1.6653,2.4906,3.3494,2.4015,1.6061,3.0104,1.4757,1.2259,1.456,0.93,1.123,3.6296,2.8742,2.2021,2.4425,2.5112,2.0525,4.5575,2.1354,1.8556,1.2857,1.7864,1.7479,1.4556,2.482,1.3871,1.7392,0.8986,1.1338],"m7":[null,null,2.7466,2.8973,2.7981,2.5995,2.6582,2.2856,2.2228,2.075,1.7294,1.5467,1.8358,1.8163,1.9201,2.0939,2.2447,2.405,2.8957,2.6822,2.5367,2.4058,2.3121,2.203,2.1177,1.8212,1.7143,1.6977,1.6424,1.5492],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,2.2373,2.2349,2.2479,2.2634,2.2517,2.373,2.3611,2.3371,2.2893,2.2674,2.2458,2.2142,2.2245,2.1935,2.1772,2.0635,2.0445],"spark":[2.7466,2.8973,2.7981,2.5995,2.6582,2.2856,2.2228,2.075,1.7294,1.5467,1.8358,1.8163,1.9201,2.0939,2.2447,2.405,2.8957,2.6822,2.5367,2.4058,2.3121,2.203,2.1177,1.8212,1.7143,1.6977,1.6424,1.5492],"order":1},{"key":"nebius|RTX PRO 6000|eu-south1|spot|price|gpu-rtx6000-a","gpu":"RTX PRO 6000","src":"Nebius","kind":"Nebius スポット","label":"Nebius RTX PRO 6000 スポット（eu-south1）","short":"Nebius スポット（eu-south1）","statLabel":"","region":"eu-south1","tier":"spot","main":false,"report":true,"cur":1.2415,"d1":0.3039,"d7":0.2012,"d28":0.1615,"ma7":1.1494,"ma28":1.1848,"ma7w":-0.0686,"gap":-0.0299,"n":null,"nd7":null,"pctList":null,"where":"eu-south1","flags":[],"cross":null,"stale":false,"trend":"flat","start":"2026-11-02","v":[0.795,1.0688,1.1352,1.1795,1.0524,1.2432,0.8906,1.0211,1.0295,0.8193,1.2847,1.3675,1.38,1.3675,1.3633,1.3558,1.3758,1.3675,1.3675,1.38,1.3067,0.8073,1.0335,1.203,1.0982,1.3285,1.38,0.8423,0.9521,1.2415],"m7":[null,null,0.9997,1.0446,1.0462,1.079,1.0521,1.0844,1.0788,1.0337,1.0487,1.0937,1.1132,1.1814,1.2303,1.2769,1.3564,1.3682,1.3682,1.3682,1.3595,1.2801,1.234,1.2094,1.1709,1.1653,1.1653,1.099,1.1197,1.1494],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,1.1167,1.1332,1.1471,1.1605,1.172,1.1823,1.1922,1.1977,1.1799,1.1736,1.1748,1.1717,1.1778,1.1852,1.173,1.1786,1.1848],"spark":[0.9997,1.0446,1.0462,1.079,1.0521,1.0844,1.0788,1.0337,1.0487,1.0937,1.1132,1.1814,1.2303,1.2769,1.3564,1.3682,1.3682,1.3682,1.3595,1.2801,1.234,1.2094,1.1709,1.1653,1.1653,1.099,1.1197,1.1494],"order":99},{"key":"nebius|RTX PRO 6000|uk-south2|spot|price|gpu-rtx6000-a","gpu":"RTX PRO 6000","src":"Nebius","kind":"Nebius スポット","label":"Nebius RTX PRO 6000 スポット（uk-south2）","short":"Nebius スポット（uk-south2）","statLabel":"","region":"uk-south2","tier":"spot","main":false,"report":true,"cur":1.2721,"d1":0.4532,"d7":0.0045,"d28":0.3217,"ma7":1.0507,"ma28":1.1394,"ma7w":-0.2548,"gap":-0.0778,"n":null,"nd7":null,"pctList":null,"where":"uk-south2","flags":[],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[0.79,0.9624,0.7928,0.834,0.8484,0.9285,0.79,0.815,0.8157,0.8578,1.3312,1.38,1.38,1.3385,1.3062,1.2593,1.4128,1.6037,1.3801,1.7081,1.3765,1.1221,1.2664,1.3162,1.1895,1.0221,0.8182,0.8617,0.8753,1.2721],"m7":[null,null,0.8484,0.8448,0.8455,0.8594,0.8495,0.853,0.8321,0.8414,0.9124,0.9883,1.0528,1.1312,1.2013,1.2647,1.344,1.383,1.383,1.4299,1.4353,1.409,1.41,1.3962,1.337,1.2858,1.1587,1.0852,1.0499,1.0507],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,0.9903,1.0114,1.0269,1.0496,1.0804,1.0961,1.1267,1.1386,1.1379,1.1435,1.1507,1.1522,1.1472,1.135,1.1253,1.1283,1.1394],"spark":[0.8484,0.8448,0.8455,0.8594,0.8495,0.853,0.8321,0.8414,0.9124,0.9883,1.0528,1.1312,1.2013,1.2647,1.344,1.383,1.383,1.4299,1.4353,1.409,1.41,1.3962,1.337,1.2858,1.1587,1.0852,1.0499,1.0507],"order":99},{"key":"nebius|RTX PRO 6000|us-central1|spot|price|gpu-rtx6000","gpu":"RTX PRO 6000","src":"Nebius","kind":"Nebius スポット","label":"Nebius RTX PRO 6000 スポット（us-central1）","short":"Nebius スポット（us-central1）","statLabel":"","region":"us-central1","tier":"spot","main":false,"report":true,"cur":1.2703,"d1":0.3512,"d7":-0.005,"d28":0.2109,"ma7":1.097,"ma28":1.2904,"ma7w":-0.2175,"gap":-0.1499,"n":null,"nd7":null,"pctList":null,"where":"us-central1","flags":[],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[0.8186,1.049,1.3025,1.3771,1.3651,1.2266,1.4963,0.8483,1.1142,1.1305,1.3621,1.5173,1.6077,1.6269,1.2323,1.4317,1.5589,1.7008,1.3324,1.5483,1.3429,1.0535,1.2767,1.3636,1.2139,1.0756,0.9149,0.9003,0.9401,1.2703],"m7":[null,null,1.0567,1.1368,1.1825,1.1898,1.2336,1.2378,1.2472,1.2226,1.2204,1.2422,1.2966,1.3153,1.3702,1.4155,1.4767,1.5251,1.4987,1.4902,1.4496,1.4241,1.4019,1.374,1.3045,1.2678,1.1773,1.1141,1.0979,1.097],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,1.2744,1.2716,1.2816,1.2979,1.3203,1.321,1.3323,1.3328,1.3201,1.3182,1.3201,1.3159,1.3066,1.2921,1.2781,1.2825,1.2904],"spark":[1.0567,1.1368,1.1825,1.1898,1.2336,1.2378,1.2472,1.2226,1.2204,1.2422,1.2966,1.3153,1.3702,1.4155,1.4767,1.5251,1.4987,1.4902,1.4496,1.4241,1.4019,1.374,1.3045,1.2678,1.1773,1.1141,1.0979,1.097],"order":99},{"key":"azure|H100|global|ondemand|best|","gpu":"H100","src":"Azure","kind":"Azure オンデマンド","label":"Azure H100 オンデマンド最安地域","short":"Azure オンデマンド最安地域","statLabel":"最安地域","region":null,"tier":"ondemand","main":false,"report":true,"cur":12.29,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":24.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[12.29],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":0},{"key":"azure|H100|global|ondemand|region_median|","gpu":"H100","src":"Azure","kind":"Azure オンデマンド","label":"Azure H100 オンデマンド地域中央値","short":"Azure オンデマンド地域中央値","statLabel":"地域中央値","region":null,"tier":"ondemand","main":false,"report":false,"cur":15.977,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":24.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[15.977],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":0},{"key":"azure|H100|global|spot|best|","gpu":"H100","src":"Azure","kind":"Azure スポット","label":"Azure H100 スポット最安地域","short":"Azure スポット最安地域","statLabel":"最安地域","region":null,"tier":"spot","main":true,"report":true,"cur":2.2712,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":24.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[2.2712],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":0},{"key":"azure|H100|global|spot|region_median|","gpu":"H100","src":"Azure","kind":"Azure スポット","label":"Azure H100 スポット地域中央値","short":"Azure スポット地域中央値","statLabel":"地域中央値","region":null,"tier":"spot","main":false,"report":false,"cur":2.9525,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":24.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[2.9525],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":0},{"key":"azure|H200|global|ondemand|best|","gpu":"H200","src":"Azure","kind":"Azure オンデマンド","label":"Azure H200 オンデマンド最安地域","short":"Azure オンデマンド最安地域","statLabel":"最安地域","region":null,"tier":"ondemand","main":false,"report":true,"cur":10.6,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":31.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[10.6],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":1},{"key":"azure|H200|global|ondemand|region_median|","gpu":"H200","src":"Azure","kind":"Azure オンデマンド","label":"Azure H200 オンデマンド地域中央値","short":"Azure オンデマンド地域中央値","statLabel":"地域中央値","region":null,"tier":"ondemand","main":false,"report":false,"cur":13.25,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":31.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[13.25],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":1},{"key":"azure|H200|global|spot|best|","gpu":"H200","src":"Azure","kind":"Azure スポット","label":"Azure H200 スポット最安地域","short":"Azure スポット最安地域","statLabel":"最安地域","region":null,"tier":"spot","main":true,"report":true,"cur":10.6,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":31.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[10.6],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":1},{"key":"azure|H200|global|spot|region_median|","gpu":"H200","src":"Azure","kind":"Azure スポット","label":"Azure H200 スポット地域中央値","short":"Azure スポット地域中央値","statLabel":"地域中央値","region":null,"tier":"spot","main":false,"report":false,"cur":13.25,"d1":null,"d7":null,"d28":null,"ma7":null,"ma28":null,"ma7w":null,"gap":null,"n":31.0,"nd7":null,"pctList":null,"where":null,"flags":[],"cross":null,"stale":false,"trend":null,"start":"2026-12-01","v":[13.25],"m7":[null],"m28":[null],"spark":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order":1},{"key":"nebius|B200|global|spot|best|","gpu":"B200","src":"Nebius","kind":"Nebius スポット","label":"Nebius B200 スポット最安地域","short":"Nebius スポット最安地域","statLabel":"最安地域","region":null,"tier":"spot","main":true,"report":true,"cur":3.0979,"d1":0.3841,"d7":0.0862,"d28":-0.1311,"ma7":2.839,"ma28":2.989,"ma7w":0.0421,"gap":-0.0502,"n":null,"nd7":null,"pctList":0.3645,"where":"us-central1","flags":["d1"],"cross":null,"stale":false,"trend":"flat","start":"2026-11-02","v":[2.7274,3.5653,3.7486,5.787,4.9333,3.7437,4.3813,2.0135,1.9049,2.119,1.699,2.181,4.4521,2.8986,2.7063,2.1792,2.9833,3.3997,3.5497,2.1907,2.0885,2.0063,2.8521,3.401,2.7521,3.3486,2.5167,2.5188,2.2382,3.0979],"m7":[null,null,3.3471,3.9571,4.1523,4.0842,4.1267,4.0247,3.7875,3.5547,2.9707,2.5775,2.6787,2.4669,2.5658,2.605,2.7285,2.9714,3.167,2.8439,2.7282,2.6282,2.7243,2.784,2.6915,2.6627,2.7093,2.7708,2.8039,2.839],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,3.2968,3.2574,3.19,3.1779,3.1902,3.2091,3.1582,3.1072,3.0572,3.0483,3.063,3.0505,3.062,3.0418,3.0231,3.0057,2.989],"spark":[3.3471,3.9571,4.1523,4.0842,4.1267,4.0247,3.7875,3.5547,2.9707,2.5775,2.6787,2.4669,2.5658,2.605,2.7285,2.9714,3.167,2.8439,2.7282,2.6282,2.7243,2.784,2.6915,2.6627,2.7093,2.7708,2.8039,2.839],"order":2},{"key":"nebius|B300|global|spot|best|","gpu":"B300","src":"Nebius","kind":"Nebius スポット","label":"Nebius B300 スポット最安地域","short":"Nebius スポット最安地域","statLabel":"最安地域","region":null,"tier":"spot","main":true,"report":true,"cur":2.2653,"d1":-0.1383,"d7":-0.429,"d28":-0.7128,"ma7":3.4712,"ma28":5.037,"ma7w":-0.4883,"gap":-0.3108,"n":null,"nd7":null,"pctList":0.2385,"where":"uk-south1","flags":["d7","d28"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[2.2975,7.8863,5.9906,4.9479,7.1625,7.3438,4.3194,3.4958,4.241,5.9208,6.8394,5.8565,4.1156,3.6062,1.956,3.4565,5.3703,6.1556,8.6046,8.615,9.3838,5.3875,3.9674,6.4931,5.2025,3.2336,2.9104,1.5648,2.6288,2.2653],"m7":[null,null,5.3915,5.2806,5.657,5.9381,5.7069,5.8781,5.3573,5.3473,5.6175,5.431,4.9698,4.8679,4.6479,4.5359,4.4572,4.3595,4.7521,5.3949,6.2202,6.7105,6.7834,6.9438,6.8077,6.0404,5.2255,4.1085,3.7144,3.4712],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,5.2874,5.0653,4.9647,4.9886,5.0534,5.2403,5.4091,5.5983,5.5888,5.5183,5.5589,5.5446,5.4557,5.3615,5.2259,5.2377,5.037],"spark":[5.3915,5.2806,5.657,5.9381,5.7069,5.8781,5.3573,5.3473,5.6175,5.431,4.9698,4.8679,4.6479,4.5359,4.4572,4.3595,4.7521,5.3949,6.2202,6.7105,6.7834,6.9438,6.8077,6.0404,5.2255,4.1085,3.7144,3.4712],"order":3},{"key":"nebius|H100|global|spot|best|","gpu":"H100","src":"Nebius","kind":"Nebius スポット","label":"Nebius H100 スポット最安地域","short":"Nebius スポット最安地域","statLabel":"最安地域","region":null,"tier":"spot","main":true,"report":true,"cur":0.8201,"d1":0.0371,"d7":-0.3813,"d28":0.0292,"ma7":1.1594,"ma28":1.3699,"ma7w":-0.3063,"gap":-0.1537,"n":null,"nd7":null,"pctList":0.1823,"where":"eu-north1","flags":["d7"],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[0.79,0.7969,0.905,1.0958,1.0344,0.8294,0.794,0.7977,0.7933,1.0473,1.3185,1.7262,2.3075,1.8518,2.1078,1.9331,1.9946,2.1058,2.0542,1.674,0.9923,1.5524,1.3255,1.99,1.6714,1.1399,0.8942,0.809,0.7908,0.8201],"m7":[null,null,0.8306,0.8969,0.9244,0.9086,0.8922,0.8933,0.8928,0.9131,0.9449,1.0438,1.2549,1.406,1.5932,1.756,1.8913,2.0038,2.0507,1.9602,1.8374,1.758,1.6712,1.6706,1.6085,1.4779,1.3665,1.3403,1.2316,1.1594],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,1.1491,1.213,1.258,1.3014,1.3461,1.3833,1.3979,1.3785,1.3864,1.3838,1.4091,1.4195,1.4088,1.3897,1.369,1.369,1.3699],"spark":[0.8306,0.8969,0.9244,0.9086,0.8922,0.8933,0.8928,0.9131,0.9449,1.0438,1.2549,1.406,1.5932,1.756,1.8913,2.0038,2.0507,1.9602,1.8374,1.758,1.6712,1.6706,1.6085,1.4779,1.3665,1.3403,1.2316,1.1594],"order":0},{"key":"nebius|H200|global|spot|best|","gpu":"H200","src":"Nebius","kind":"Nebius スポット","label":"Nebius H200 スポット最安地域","short":"Nebius スポット最安地域","statLabel":"最安地域","region":null,"tier":"spot","main":true,"report":true,"cur":0.8588,"d1":0.0547,"d7":-0.2951,"d28":0.087,"ma7":1.0095,"ma28":0.8781,"ma7w":0.0941,"gap":0.1497,"n":null,"nd7":null,"pctList":0.159,"where":"eu-north2","flags":["d7"],"cross":null,"stale":false,"trend":"up","start":"2026-11-02","v":[0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.8033,0.9236,0.9115,1.0224,1.2182,1.3747,0.9483,1.2452,0.9199,0.9055,0.8142,0.8588],"m7":[null,null,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.7919,0.811,0.8283,0.8615,0.9227,1.0062,1.0289,1.092,1.0915,1.0906,1.0609,1.0095],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,0.79,0.79,0.79,0.79,0.79,0.7907,0.7973,0.8028,0.8128,0.8304,0.8531,0.8569,0.8718,0.8736,0.8747,0.8756,0.8781],"spark":[0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.79,0.7919,0.811,0.8283,0.8615,0.9227,1.0062,1.0289,1.092,1.0915,1.0906,1.0609,1.0095],"order":1},{"key":"nebius|RTX PRO 6000|global|spot|best|","gpu":"RTX PRO 6000","src":"Nebius","kind":"Nebius スポット","label":"Nebius RTX PRO 6000 スポット最安地域","short":"Nebius スポット最安地域","statLabel":"最安地域","region":null,"tier":"spot","main":false,"report":true,"cur":1.2415,"d1":0.4182,"d7":0.2012,"d28":0.2899,"ma7":1.0144,"ma28":1.0789,"ma7w":-0.1746,"gap":-0.0598,"n":null,"nd7":null,"pctList":null,"where":"eu-south1","flags":[],"cross":null,"stale":false,"trend":"down","start":"2026-11-02","v":[0.79,0.9624,0.7928,0.834,0.8484,0.9285,0.79,0.815,0.8157,0.8193,1.2847,1.3675,1.38,1.3385,1.2323,1.2593,1.3758,1.3675,1.3324,1.38,1.3067,0.8073,1.0335,1.203,1.0982,1.0221,0.8182,0.8423,0.8753,1.2415],"m7":[null,null,0.8484,0.8448,0.8455,0.8594,0.8495,0.853,0.8321,0.8359,0.9002,0.9744,1.0389,1.1172,1.1769,1.2402,1.3197,1.3316,1.3266,1.3266,1.322,1.2613,1.229,1.2043,1.1659,1.1215,1.0413,0.975,0.9847,1.0144],"m28":[null,null,null,null,null,null,null,null,null,null,null,null,null,0.9834,1.0,1.0162,1.0373,1.0557,1.0702,1.0857,1.0962,1.0831,1.0809,1.086,1.0865,1.084,1.0742,1.0659,1.069,1.0789],"spark":[0.8484,0.8448,0.8455,0.8594,0.8495,0.853,0.8321,0.8359,0.9002,0.9744,1.0389,1.1172,1.1769,1.2402,1.3197,1.3316,1.3266,1.3266,1.322,1.2613,1.229,1.2043,1.1659,1.1215,1.0413,0.975,0.9847,1.0144],"order":99}]}</script>
+<script>
+(function () {
+const $ = id => document.getElementById(id);
+window.addEventListener('error', e => { const b = $('gw-jserr'); b.hidden = false; b.textContent = '表示エラー: ' + e.message; });
+const D = JSON.parse($('gw-data').textContent);
+const usd = x => x == null ? '—' : '$' + x.toFixed(2);
+const pct = (x, d = 1) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x * 100).toFixed(d) + '%';
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const md = iso => iso.slice(5).replace('-', '/');
+const signCls = x => x == null ? '' : x < 0 ? 'dn' : x > 0 ? 'up' : '';
+const byKey = Object.fromEntries(D.series.map(s => [s.key, s]));
+const mains = D.series.filter(s => s.main);
+const kindIdx = k => { const i = D.kindOrder.indexOf(k); return i < 0 ? 7 : i; };
+const color = s => `var(--c${kindIdx(s.kind) + 1})`;
+const TREND = { down: ['▼', '下落基調', 't-down'], up: ['▲', '上昇基調', 't-up'], flat: ['→', '横ばい', 't-flat'] };
+const trendChip = (t, extra) => { const c = el('span', { class: 'gw-trend ' + (TREND[t] ? TREND[t][2] : 't-flat') }); c.append(el('i', { 'aria-hidden': 'true' }, TREND[t] ? TREND[t][0] : '·'), document.createTextNode((TREND[t] ? TREND[t][1] : '判定待ち') + (extra || ''))); return c; };
+const state = { sel: null, metric: 'd7', range: 90, scope: 'main' };
+
+// ---- ヘッダー・今日の結論 ----
+$('gw-meta').textContent = `${D.rday.replaceAll('-', '/')} の日報（日本時間${D.hour}時締め）・更新 ${D.generated}`;
+document.querySelectorAll('.gw-hr').forEach(e => e.textContent = D.hour);
+document.querySelectorAll('.gw-band').forEach(e => e.textContent = Math.round(D.trendBand * 100));
+$('gw-mock').hidden = !D.mock;
+$('gw-head').textContent = D.headline;
+$('gw-subline').textContent = D.subline;
+(function temp() {
+  const live = mains.filter(s => !s.stale);
+  const c = { down: 0, flat: 0, up: 0 }; let na = 0;
+  live.forEach(s => s.trend ? c[s.trend]++ : na++);
+  const total = c.down + c.flat + c.up;
+  const box = $('gw-temp'); if (!live.length) return;
+  box.append(el('div', { class: 'gw-cheap' }, `市場の地合い（代表${live.length}系列のトレンド判定）`));
+  const bar = el('div', { class: 'bar', role: 'img', 'aria-label': `下落基調${c.down}、横ばい${c.flat}、上昇基調${c.up}` });
+  [['down', 'var(--down)'], ['flat', 'var(--axis)'], ['up', 'var(--up)']].forEach(([k, col]) => { if (c[k]) { const s = el('span'); s.style.flex = c[k]; s.style.background = col; bar.append(s); } });
+  if (total) box.append(bar);
+  const lab = el('div', { class: 'lab' });
+  [['down', '▼ 下落基調'], ['flat', '→ 横ばい'], ['up', '▲ 上昇基調']].forEach(([k, t]) => { const s = el('span', {}, t); s.append(el('b', {}, String(c[k]))); lab.append(s); });
+  if (na) lab.append(el('span', {}, `判定待ち（履歴不足） ${na}`));
+  box.append(lab);
+})();
+
+// ---- アラート一覧 ----
+function renderAlerts() {
+  const LV = { 3: ['要警戒', 'lv3'], 2: ['注意', 'lv2'], 1: ['平常', 'lv0'], 0: ['平常', 'lv0'] };
+  const lv = $('gw-level'); lv.className = 'gw-level ' + LV[D.level][1]; lv.textContent = LV[D.level][0];
+  const COL = { 3: '#dc3c3d', 2: '#fbb315', 1: 'var(--axis)' }, NAME = { 3: '要警戒', 2: '注意', 1: '参考' };
+  const box = $('gw-alerts'); box.replaceChildren();
+  const groups = [
+    ['今日のアラート（新規・悪化）', D.alerts.filter(a => a.level >= 2 && a.status !== 'ongoing')],
+    ['継続中', D.alerts.filter(a => a.level >= 2 && a.status === 'ongoing')],
+    ['参考', D.alerts.filter(a => a.level < 2)],
+  ];
+  const hasToday = groups[0][1].length > 0;
+  groups.forEach(([name, items], gi) => {
+    if (!items.length) return;
+    let host = box;
+    if (gi === 0) box.append(el('div', { class: 'gw-algrp' }, `${name}　${items.length}件`));
+    else {  // 継続中・参考は畳む（新しい動きが無い日は継続中を開いておく）
+      const d = el('details'); if (gi === 1 && !hasToday) d.open = true;
+      d.append(el('summary', { class: 'gw-algrp' }, `${name}　${items.length}件`)); box.append(d); host = d;
+    }
+    items.forEach((a, ai) => {
+      if (gi === 0 && ai === 5 && items.length > 5) {  // 今日のアラートは上位5件だけ見せ、残りは畳む
+        const d = el('details'); d.append(el('summary', { class: 'gw-algrp' }, `ほか${items.length - 5}件`)); box.append(d); host = d;
+      }
+      const s = byKey[a.series];
+      const b = el(s ? 'button' : 'div', s ? { class: 'gw-al', type: 'button' } : { class: 'gw-al' });
+      b.style.setProperty('--x', COL[a.eff] || 'var(--axis)');
+      if (!s) b.style.cursor = 'default';
+      const t = el('div', { class: 't' });
+      t.append(el('span', { class: 'c' }, NAME[a.eff] || '参考'), el('span', { class: 'c' }, a.status === 'new' ? '新規' : a.status === 'worse' ? `悪化・${a.days}日目` : `継続${a.days}日目`));
+      t.append(document.createTextNode(a.title + (a.price != null ? ' ' + usd(a.price) : '')));
+      b.append(t, el('div', { class: 'b' }, a.body));
+      if (s) b.onclick = () => select(s.key, true);
+      host.append(b);
+    });
+  });
+}
+
+// ---- 世代間の読み ----
+function renderRegime() {
+  const box = $('gw-regime'), R = D.regime;
+  if (!R) { $('gw-regime-h').hidden = true; box.hidden = true; return; }
+  const grid = el('div', { class: 'gw-reg-grid' });
+  const WORD = { down: '下落', up: '上昇', flat: '横ばい' };
+  for (const [g, x] of R.per) {
+    const st = cellStyle(x) || { bg: 'var(--mid)', fg: 'var(--ink)' };
+    const t = el('button', { class: 'gw-reg-tile', type: 'button', 'aria-label': `${g} 7日前比 ${pct(x)}` });
+    t.style.background = st.bg; t.style.color = st.fg;
+    t.append(el('div', { class: 'g' }, g), el('div', { class: 'x' }, pct(x)), el('div', { class: 's' }, WORD[R.state[g]] || ''));
+    t.onclick = () => { const c = $('gw-gpu-' + g); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    grid.append(t);
+  }
+  const read = el('div', { class: 'gw-reg-read' });
+  read.append(el('b', {}, '→ ' + R.title));
+  if (R.text) read.append(el('p', {}, R.text));
+  if (R.extra) read.append(el('p', {}, '※' + R.extra));
+  read.append(el('p', {}, `7日前比 ±${Math.round(R.threshold * 100)}%以上を「下落／上昇」とみなして判定。可能性の目安であり、断定ではありません。`));
+  box.replaceChildren(grid, read);
+}
+
+// ---- スパークライン ----
+function spark(xs, col, w = 84, h = 24) {
+  const s = sv('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
+  const v = xs.filter(x => x != null); if (v.length < 2) return s;
+  const lo = Math.min(...v), hi = Math.max(...v);
+  const X = i => 2 + i * (w - 6) / (xs.length - 1), Y = x => hi - lo < 1e-9 ? h / 2 : h - 3 - (x - lo) / (hi - lo) * (h - 6);
+  let d = '', pen = false, last = null;
+  xs.forEach((x, i) => { if (x == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(x).toFixed(1); pen = true; last = [X(i), Y(x)]; });
+  s.append(sv('path', { d, fill: 'none', stroke: col, 'stroke-width': 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  if (last) s.append(sv('circle', { cx: last[0], cy: last[1], r: 2.5, fill: col }));
+  return s;
+}
+
+// ---- GPU別カード ----
+function renderCards() {
+  const box = $('gw-cards'); box.replaceChildren();
+  for (const gpu of D.gpus) {
+    const ss = mains.filter(s => s.gpu === gpu && !s.stale).sort((a, b) => kindIdx(a.kind) - kindIdx(b.kind));
+    if (!ss.length) continue;
+    const card = el('article', { class: 'gw-card gw-gpu', id: 'gw-gpu-' + gpu });
+    const cnt = { down: 0, flat: 0, up: 0 }; ss.forEach(s => s.trend && cnt[s.trend]++);
+    const judged = cnt.down + cnt.flat + cnt.up;
+    let t = null; if (judged) { t = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0]; if (cnt.down === cnt.up && cnt.down >= cnt.flat) t = 'flat'; }
+    const hd = el('header'); hd.append(el('b', {}, gpu), trendChip(t, judged ? `（${cnt[t]}/${judged}系列）` : ''));
+    card.append(hd);
+    const spots = ss.filter(s => s.tier !== 'ondemand' && s.cur != null).sort((a, b) => a.cur - b.cur);
+    if (spots.length) {
+      const c = spots[0], ch = el('div', { class: 'gw-cheap' }, 'いちばん安いスポット');
+      const big = el('b', {}, usd(c.cur)); const d7 = el('em', { class: signCls(c.d7) }, `7日前比 ${pct(c.d7)}`); big.append(d7);
+      ch.append(big, document.createTextNode(`${c.kind}${c.where ? '・' + c.where : ''}${c.pctList ? `・定価の${Math.round(c.pctList * 100)}%` : ''}`));
+      card.append(ch);
+    }
+    const rows = el('div', { class: 'gw-rows' });
+    for (const s of ss) {
+      const b = el('button', { class: 'gw-row', type: 'button', 'data-key': s.key, 'aria-label': `${s.label}の詳細を表示` });
+      const k = el('span', { class: 'gw-key' }); k.style.borderColor = color(s);
+      const nm = el('span', { class: 'nm' }, s.kind); if (s.statLabel) nm.append(el('small', {}, s.statLabel + (s.n != null && s.src === 'Vast.ai' ? `・供給${s.n.toLocaleString()}GPU` : '')));
+      const px = el('span', { class: 'px' }, usd(s.cur)); px.append(el('small', { class: signCls(s.d7) }, pct(s.d7)));
+      b.append(k, nm, px, spark(s.spark, color(s), 52, 22));
+      b.onclick = () => select(s.key, true);
+      rows.append(b);
+    }
+    card.append(rows);
+    box.append(card);
+  }
+}
+
+// ---- 変化マップ ----
+const BINS = [0.05, 0.15, 0.30];
+function cellStyle(x) {
+  if (x == null) return null;
+  const a = Math.abs(x), pole = x < 0 ? 'var(--down)' : 'var(--up)';
+  if (a < BINS[0]) return { bg: 'var(--mid)', fg: 'var(--ink)' };
+  if (a < BINS[1]) return { bg: `color-mix(in srgb, ${pole} 22%, var(--surface))`, fg: 'var(--ink)' };
+  if (a < BINS[2]) return { bg: `color-mix(in srgb, ${pole} 48%, var(--surface))`, fg: 'var(--ink)' };
+  return { bg: `color-mix(in srgb, ${pole} 85%, var(--surface))`, fg: 'var(--strong)' };
+}
+function renderHeat() {
+  const kinds = [...new Set(mains.map(s => s.kind))].sort((a, b) => kindIdx(a) - kindIdx(b));
+  const t = el('table'), th = el('tr'); th.append(el('th', { class: 'rh' }, ''));
+  D.gpus.forEach(g => th.append(el('th', { scope: 'col' }, g)));
+  const thead = el('thead'); thead.append(th); t.append(thead);
+  const tb = el('tbody');
+  for (const k of kinds) {
+    const tr = el('tr'), rh = el('th', { class: 'rh', scope: 'row' });
+    const key = el('span', { class: 'gw-key' }); key.style.cssText = `display:inline-block;vertical-align:middle;margin-right:6px;border-color:var(--c${kindIdx(k) + 1})`;
+    rh.append(key, document.createTextNode(k)); tr.append(rh);
+    for (const g of D.gpus) {
+      const s = mains.find(x => x.kind === k && x.gpu === g && !x.stale), td = el('td');
+      const x = s ? s[state.metric] : null, st = cellStyle(x);
+      if (!s || !st) { td.append(el('span', { class: 'gw-cell na' }, s ? '履歴不足' : '—')); }
+      else {
+        const b = el('button', { class: 'gw-cell', type: 'button', 'aria-current': String(s.key === state.sel), 'aria-label': `${s.label} ${pct(x)}` }, pct(x, state.metric === 'd1' ? 1 : 0));
+        b.style.background = st.bg; b.style.color = st.fg; b.onclick = () => select(s.key, true); td.append(b);
+      }
+      tr.append(td);
+    }
+    tb.append(tr);
+  }
+  t.append(tb); $('gw-heat').replaceChildren(t);
+  const sc = $('gw-scale'); sc.replaceChildren(el('span', { style: 'padding-left:0' }, '凡例'));
+  [[-0.4, '−30%以下'], [-0.2, '−15〜30%'], [-0.1, '−5〜15%'], [0, '±5%未満'], [0.1, '+5〜15%'], [0.2, '+15〜30%'], [0.4, '+30%以上']].forEach(([v, l]) => { const s = cellStyle(v), e = el('span', {}, l); e.style.background = s.bg; e.style.color = s.fg; sc.append(e); });
+}
+
+// ---- 折れ線チャート（共通） ----
+function lineChart(box, { dates, lines, aria }) {
+  const svg = box.querySelector('svg'), tip = box.querySelector('.gw-tip');
+  svg.replaceChildren(); tip.style.display = 'none';
+  const W = svg.clientWidth || 760, H = 280, labels = W >= 520 && lines.length <= 4;
+  const m = { l: 50, r: labels ? 104 : 14, t: 12, b: 28 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('aria-label', aria);
+  const n = dates.length, vals = lines.flatMap(l => l.vals).filter(v => v != null);
+  if (!n || !vals.length) return;
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo || hi * 0.1 || 1) * 0.12; lo = Math.max(0, lo - pad); hi += pad;
+  const X = i => m.l + (n < 2 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (n - 1));
+  const Y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(f => f * p).find(f => f >= raw);
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
+    svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--grid)', 'stroke-width': 1 }));
+    const t = sv('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--ink2)' }); t.textContent = '$' + v.toFixed(step < 1 ? 2 : 0); svg.append(t);
+  }
+  svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1 }));
+  const ticks = Math.max(2, Math.min(6, Math.floor((W - m.l - m.r) / 80), n));
+  for (let j = 0; j < ticks; j++) { const i = Math.round(j * (n - 1) / Math.max(1, ticks - 1)); const t = sv('text', { x: X(i), y: H - m.b + 18, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--ink2)' }); t.textContent = md(dates[i]); svg.append(t); }
+  const ends = [];
+  for (const l of lines) {
+    let d = '', pen = false, last = null;
+    l.vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; last = [i, v]; });
+    if (!d) continue;
+    const a = { d, fill: 'none', stroke: l.color, 'stroke-width': l.w || 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+    if (l.dash) a['stroke-dasharray'] = l.dash; if (l.op) a['stroke-opacity'] = l.op;
+    svg.append(sv('path', a));
+    if (last && l.end !== false) { svg.append(sv('circle', { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: l.color, stroke: 'var(--surface)', 'stroke-width': 2 })); ends.push({ name: l.short || l.name, v: last[1], y: Y(last[1]), x: X(last[0]) }); }
+  }
+  if (labels && ends.length <= 4) {
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    for (const e of ends) { const t = sv('text', { x: e.x + 9, y: e.y + 4, 'font-size': 11, fill: 'var(--ink)' }); t.textContent = `${e.name} ${usd(e.v)}`; svg.append(t); }
+  }
+  const hair = sv('line', { y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' }); svg.append(hair);
+  const dots = lines.map(l => { const c = sv('circle', { r: 4, fill: l.color, stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }); svg.append(c); return c; });
+  const hit = sv('rect', { x: m.l - 6, y: m.t, width: W - m.l - m.r + 12, height: H - m.t - m.b, fill: 'transparent', tabindex: 0 }); svg.append(hit);
+  let cur = n - 1;
+  const show = i => {
+    hair.setAttribute('x1', X(i)); hair.setAttribute('x2', X(i)); hair.setAttribute('visibility', 'visible');
+    tip.replaceChildren(el('div', { class: 'd' }, dates[i].replaceAll('-', '/')));
+    lines.forEach((l, j) => {
+      const v = l.vals[i]; if (v == null) { dots[j].setAttribute('visibility', 'hidden'); return; }
+      dots[j].setAttribute('cx', X(i)); dots[j].setAttribute('cy', Y(v)); dots[j].setAttribute('visibility', 'visible');
+      const r = el('div', { class: 'r' }), k = el('i'); k.style.borderColor = l.color; if (l.dash) k.style.borderTopStyle = 'dashed';
+      r.append(k, el('b', {}, usd(v)), el('span', {}, l.name)); tip.append(r);
+    });
+    tip.style.display = 'block';
+    const px = X(i) / W * svg.clientWidth, w = tip.offsetWidth;
+    tip.style.left = Math.max(0, px + 14 + w > svg.clientWidth ? px - w - 14 : px + 14) + 'px'; tip.style.top = '8px';
+  };
+  const hide = () => { tip.style.display = 'none'; hair.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
+  hit.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * W / r.width; cur = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / ((W - m.l - m.r) / Math.max(1, n - 1))))); show(cur); });
+  hit.addEventListener('pointerleave', hide); hit.addEventListener('focus', () => show(cur)); hit.addEventListener('blur', hide);
+  hit.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { cur = Math.max(0, cur - 1); show(cur); } if (e.key === 'ArrowRight') { cur = Math.min(n - 1, cur + 1); show(cur); } });
+}
+function legend(box, lines) {
+  box.replaceChildren();
+  lines.forEach(l => { const s = el('span'), i = el('i'); i.style.borderColor = l.color; if (l.dash) i.style.borderTopStyle = 'dashed'; if (l.op) i.style.opacity = l.op; s.append(i, document.createTextNode(l.name)); box.append(s); });
+}
+
+// ---- 詳細 ----
+function explain(s) {
+  const parts = [];
+  let a = `現在 ${usd(s.cur)}`;
+  if (s.where && s.statLabel.includes('最安')) a += `（${s.where}）`;
+  if (s.pctList) a += `、オンデマンド定価の${Math.round(s.pctList * 100)}%`;
+  parts.push(a + `。前日比 ${pct(s.d1)}、1週間で ${pct(s.d7)}、4週間で ${pct(s.d28)}。`);
+  if (s.ma7 != null && s.ma28 != null) {
+    const dir = s.gap < 0 ? '下回っています' : s.gap > 0 ? '上回っています' : 'ほぼ同じです';
+    let b = `7日線（${usd(s.ma7)}）は28日線（${usd(s.ma28)}）を${s.gap ? Math.abs(s.gap * 100).toFixed(1) + '%' : ''}${dir}`;
+    if (s.ma7w != null) b += `。7日線そのものは1週間で${pct(s.ma7w)}${s.ma7w < 0 ? 'と下向き' : s.ma7w > 0 ? 'と上向き' : ''}`;
+    parts.push(b + (s.trend ? `。判定は「${TREND[s.trend][1]}」。` : '。'));
+  } else parts.push('28日線は、履歴が4週間ほど貯まると表示されます。');
+  if (s.cross === 'down') parts.push('直近で7日線が28日線を下抜けしました。');
+  if (s.cross === 'up') parts.push('直近で7日線が28日線を上抜けしました。');
+  if (s.n != null && s.src === 'Vast.ai') parts.push(`出品中の供給GPU数は${s.n.toLocaleString()}（7日前比 ${pct(s.nd7, 0)}）。`);
+  if (s.stale) parts.push('※当日分が取得できていないため、前日までの値です。');
+  return parts.join('');
+}
+function renderDetail() {
+  const s = byKey[state.sel]; if (!s) return;
+  $('gw-dtitle').textContent = s.label;
+  $('gw-dtrend').replaceChildren(trendChip(s.trend));
+  $('gw-explain').textContent = explain(s);
+  const k = $('gw-kpis'); k.replaceChildren();
+  [['当日', usd(s.cur)], ['前日比', pct(s.d1)], ['7日前比', pct(s.d7)], ['28日前比', pct(s.d28)], ['7日線', usd(s.ma7)], ['28日線', usd(s.ma28)]]
+    .forEach(([a, b]) => { const d = el('div', { class: 'gw-kpi' }); d.append(el('div', { class: 'k' }, a), el('div', { class: 'v' }, b)); k.append(d); });
+  // A: この系列の日次値と移動平均
+  const N = s.v.length, from = Math.max(0, N - state.range);
+  const datesA = [...Array(N - from).keys()].map(i => addDays(s.start, from + i));
+  const col = color(s);
+  const LA = [
+    { name: '日次値', short: '日次', vals: s.v.slice(from), color: col, w: 1.5, op: 0.5, end: true },
+    { name: '7日線', short: '7日線', vals: s.m7.slice(from), color: col, w: 2.75 },
+    { name: '28日線', short: '28日線', vals: s.m28.slice(from), color: 'var(--ink2)', w: 2, dash: '5 4' },
+  ];
+  legend($('gw-legA'), LA);
+  lineChart($('gw-chartA'), { dates: datesA, lines: LA, aria: `${s.label}の日次値と移動平均` });
+  // B: 同じGPUの事業者比較
+  const peers = mains.filter(x => x.gpu === s.gpu).sort((a, b) => kindIdx(a.kind) - kindIdx(b.kind));
+  const all = new Set(); peers.forEach(p => p.v.forEach((_, i) => all.add(addDays(p.start, i))));
+  let datesB = [...all].sort(); datesB = datesB.slice(Math.max(0, datesB.length - state.range));
+  const LB = peers.map(p => { const idx = Object.fromEntries(p.v.map((v, i) => [addDays(p.start, i), v])); return { name: p.kind + (p.statLabel ? ' ' + p.statLabel : ''), short: p.src, vals: datesB.map(d => idx[d] ?? null), color: color(p), w: p.key === s.key ? 2.75 : 1.75 }; });
+  $('gw-subB').textContent = `${s.gpu}：事業者ごとの日次値（いま見ている系列は太線）`;
+  legend($('gw-legB'), LB);
+  lineChart($('gw-chartB'), { dates: datesB, lines: LB, aria: `${s.gpu}の事業者別日次値` });
+}
+
+// ---- 全系列の表 ----
+function renderTable() {
+  const rows = D.series.filter(s => state.scope === 'all' ? true : state.scope === 'flag' ? s.flags.length : s.main)
+    .sort((a, b) => a.order - b.order || kindIdx(a.kind) - kindIdx(b.kind) || a.label.localeCompare(b.label, 'ja'));
+  const tb = $('gw-tbody'); tb.replaceChildren();
+  for (const s of rows) {
+    const tr = el('tr', { tabindex: 0 }); if (s.stale) tr.classList.add('stale');
+    const nm = el('td'); const k = el('span', { class: 'gw-key' }); k.style.cssText = `display:inline-block;vertical-align:middle;margin-right:6px;border-color:${color(s)}`;
+    nm.append(k, document.createTextNode(s.short)); if (s.flags.length) nm.append(el('span', { class: 'gw-pill' }, '● 注目')); if (s.stale) nm.append(el('span', { class: 'gw-pill' }, '更新なし'));
+    const td = x => el('td', { class: signCls(x) }, pct(x));
+    tr.append(el('td', {}, s.gpu), nm, el('td', {}, usd(s.cur) + (s.where && s.statLabel.includes('最安') ? ` (${s.where})` : '')), td(s.d1), td(s.d7), td(s.d28), el('td', {}, usd(s.ma7)), td(s.ma7w), el('td', {}, usd(s.ma28)), td(s.gap));
+    tr.onclick = () => select(s.key, true); tr.onkeydown = e => { if (e.key === 'Enter') select(s.key, true); };
+    tb.append(tr);
+  }
+}
+
+// ---- 操作 ----
+function select(key, scroll) {
+  state.sel = key;
+  document.querySelectorAll('.gw-row').forEach(b => b.setAttribute('aria-current', String(b.dataset.key === key)));
+  renderHeat(); renderDetail();
+  if (scroll) { const r = $('gw-detail-h').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.5) $('gw-detail-h').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+const seg = (id, key, conv, after) => $(id).querySelectorAll('button').forEach(b => b.onclick = () => { $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); state[key] = conv(b.dataset.v); after(); });
+seg('gw-metric', 'metric', v => v, renderHeat);
+seg('gw-range', 'range', v => +v, renderDetail);
+seg('gw-scope', 'scope', v => v, renderTable);
+$('gw-foot').textContent = 'データ: Nebius・Azure（公開API）、Vast.ai・RunPod・AWS（APIキー設定時）。スポット価格は余剰容量の価格で、長期契約・オンデマンド定価とは別の市場です。投資判断の参考情報であり、正確性は保証されません。';
+
+const toMain = s => s && (s.main ? s : mains.find(m => m.gpu === s.gpu && m.src === s.src && m.tier === s.tier) || s);
+const top = D.alerts.map(a => byKey[a.series]).filter(Boolean)[0];
+const first = toMain(top) || mains[0] || D.series[0];
+renderAlerts();
+renderRegime(); renderCards(); renderTable();
+if (first) select(first.key, false); else renderHeat();
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderDetail, 120); });
+})();
+</script>
+</body>
+</html>
