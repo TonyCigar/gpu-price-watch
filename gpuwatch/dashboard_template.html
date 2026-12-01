@@ -143,7 +143,7 @@ summary.gw-algrp{cursor:pointer;font-weight:600}
     <div class="gw-temp" id="gw-temp"></div>
       </section>
 
-  <h2 id="gw-regime-h">世代間の読み<small>GPUごとの7日前比（事業者の中央値）の組み合わせから自動判定</small></h2>
+  <h2 id="gw-regime-h">世代間の読み<small>GPUごとの1週間の変化（事業者の中央値）の組み合わせから自動判定</small></h2>
   <section class="gw-card" id="gw-regime"></section>
 
   <h2 id="gw-cards-h">GPU別の状況<small>行を押すと下に詳細</small></h2>
@@ -284,7 +284,7 @@ function renderRegime() {
   const WORD = { down: '下落', up: '上昇', flat: '横ばい' };
   for (const [g, x] of R.per) {
     const st = cellStyle(x) || { bg: 'var(--mid)', fg: 'var(--ink)' };
-    const t = el('button', { class: 'gw-reg-tile', type: 'button', 'aria-label': `${g} 7日前比 ${pct(x)}` });
+    const t = el('button', { class: 'gw-reg-tile', type: 'button', 'aria-label': `${g} 1週間の変化 ${pct(x)}` });
     t.style.background = st.bg; t.style.color = st.fg;
     t.append(el('div', { class: 'g' }, g), el('div', { class: 'x' }, pct(x)), el('div', { class: 's' }, WORD[R.state[g]] || ''));
     t.onclick = () => { const c = $('gw-gpu-' + g); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
@@ -294,7 +294,7 @@ function renderRegime() {
   read.append(el('b', {}, '→ ' + R.title));
   if (R.text) read.append(el('p', {}, R.text));
   if (R.extra) read.append(el('p', {}, '※' + R.extra));
-  read.append(el('p', {}, `7日前比 ±${Math.round(R.threshold * 100)}%以上を「下落／上昇」とみなして判定。可能性の目安であり、断定ではありません。`));
+  read.append(el('p', {}, `1週間の変化が ±${Math.round(R.threshold * 100)}%以上を「下落／上昇」とみなして判定（日々の値動きが荒い系列は7日線の週間変化）。可能性の目安であり、断定ではありません。`));
   box.replaceChildren(grid, read);
 }
 

@@ -50,7 +50,7 @@ def test_sudden_drop_is_red_and_explains_sigma():
     v = calm()
     v[-1] = v[-2] * 0.78  # 普段±1%の系列で一晩−22%
     c = codes(series_signals(series(v), A))
-    assert c["z"] == 3 and c["d1"] == 2  # 普段の何倍かの判定で要警戒
+    assert c["z"] == 3 and "d1" not in c  # 普段の何倍かで要警戒（固定しきい値の前日比は使わない）
     assert any("倍" in x.text for x in series_signals(series(v), A))
 
 
@@ -113,3 +113,34 @@ def test_data_failure_escalates_on_second_day():
 
 def test_calm_day_title():
     assert make_title(0, [], D0) == "🟢 平常｜GPU価格 12/01｜大きな動きなし"
+
+
+def noisy(n=40, base=4.0, amp=0.35, seed=7):
+    """Nebiusスポットのように毎日±30%前後動く系列（実データの値動きの大きさを模したもの）。"""
+    import random
+    rnd = random.Random(seed)
+    return [base * math.exp(rnd.gauss(0, amp)) for _ in range(n)]
+
+
+def test_noisy_series_does_not_cry_wolf():
+    for seed in range(20):
+        s = series(noisy(seed=seed))
+        assert s.noisy
+        assert max([x.level for x in series_signals(s, A)] or [0]) < 3  # ノイズだけで🔴にならない
+
+
+def test_noisy_series_trend_is_caught_by_moving_averages():
+    v = noisy(26, seed=3) + [x * 0.45 for x in noisy(14, seed=4)]  # 直近2週間で水準が半分以下に
+    sig = {x.code: x for x in series_signals(series(v), A)}
+    assert "7日線" in sig["d28"].text and sig["d28"].level >= 2
+
+
+def test_spike_reversal_is_labeled_and_downgraded():
+    v = [2.0] * 20 + [3.0] * 12 + [2.02] * 8  # 1〜2週間だけ急騰して元に戻った
+    sig = {x.code: x for x in series_signals(series(v), A)}
+    assert "反落" in sig["d7"].text and sig["d7"].level <= 2
+
+
+def test_ratio_upward_through_50_is_not_flagged():
+    v = calm(39, base=4.6) + [5.0]
+    assert "ratio" not in codes(series_signals(series(v, list_price=9.5), A))

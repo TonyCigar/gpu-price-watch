@@ -130,3 +130,12 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok", name)
+
+
+def test_azure_drops_undiscounted_spot():
+    items = [
+        {"meterName": "ND96isr H200 v5", "productName": "Virtual Machines NDisrH200v5 Series", "retailPrice": 84.8, "unitOfMeasure": "1 Hour", "armRegionName": "eastus2"},
+        {"meterName": "ND96isr H200 v5 Spot", "productName": "Virtual Machines NDisrH200v5 Series", "retailPrice": 84.8, "unitOfMeasure": "1 Hour", "armRegionName": "eastus2"},
+    ]
+    rows = {(r.tier, r.stat) for r in azure.summarize(items, "H200", 8, "t")}
+    assert ("spot", "best") not in rows and ("ondemand", "best") in rows

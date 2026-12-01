@@ -9222,8 +9222,6 @@ ts,source,gpu,region,tier,stat,price,n,product
 2026-11-30T23:00:00Z,azure,H100,global,spot,region_median,2.9525,24,
 2026-11-30T23:00:00Z,azure,H200,global,ondemand,best,10.6000,31,
 2026-11-30T23:00:00Z,azure,H200,global,ondemand,region_median,13.2500,31,
-2026-11-30T23:00:00Z,azure,H200,global,spot,best,10.6000,31,
-2026-11-30T23:00:00Z,azure,H200,global,spot,region_median,13.2500,31,
 2026-11-30T23:00:00Z,nebius,B200,me-west1,spot,price,4.2000,,gpu-b200-sxm-a
 2026-11-30T23:00:00Z,nebius,B200,us-central1,spot,price,4.1500,,gpu-b200-sxm
 2026-11-30T23:00:00Z,nebius,B300,eu-west2,spot,price,7.3500,,gpu-b300-sxm

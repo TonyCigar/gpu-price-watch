@@ -34,7 +34,7 @@ def _items(session, sku: str) -> list[dict]:
 
 
 def summarize(items: list[dict], gpu: str, gpus: int, ts: str) -> list[Row]:
-    per_tier: dict[str, list[float]] = {"spot": [], "ondemand": []}
+    by_region: dict[str, dict[str, float]] = {}
     for it in items:
         meter = it.get("meterName", "")
         if "Windows" in it.get("productName", "") or "Low Priority" in meter:
@@ -43,7 +43,14 @@ def summarize(items: list[dict], gpu: str, gpus: int, ts: str) -> list[Row]:
         if price <= 0 or it.get("unitOfMeasure", "1 Hour") != "1 Hour":
             continue
         tier = "spot" if meter.endswith("Spot") else "ondemand"
-        per_tier[tier].append(price / gpus)
+        by_region.setdefault(it.get("armRegionName", "?"), {})[tier] = price / gpus
+    per_tier: dict[str, list[float]] = {"spot": [], "ondemand": []}
+    for p in by_region.values():
+        if "ondemand" in p:
+            per_tier["ondemand"].append(p["ondemand"])
+        # オンデマンドと同額の「スポット」は値引きが無く、スポット市場の情報にならないので除外
+        if "spot" in p and not ("ondemand" in p and p["spot"] >= 0.98 * p["ondemand"]):
+            per_tier["spot"].append(p["spot"])
     rows = []
     for tier, xs in per_tier.items():
         if not xs:

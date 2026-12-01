@@ -48,3 +48,13 @@ def test_median_across_providers():
     stats = [mk("H100", -0.30, "vast"), mk("H100", 0.0, "nebius"), mk("H100", 0.02, "azure"), mk("B300", -0.4)]
     r = regime(stats, CFG)
     assert abs(r["per"]["H100"]) < 0.01 and r["code"] == "new_down"  # 1社だけの急落に引っ張られない
+
+
+def test_broad_down_with_one_flat():
+    r = code(H100=-0.31, H200=-0.12, B200=0.04, B300=-0.49)
+    assert r["code"] == "broad_down" and "B200を除く" in r["title"]
+
+
+def test_mixed_is_named_explicitly():
+    r = code(H100=-0.31, H200=0.02, B200=0.04, B300=-0.49)
+    assert r["code"] == "mixed" and "H100" in r["title"] and "B300" in r["title"]

@@ -115,11 +115,11 @@ def make_title(day, alerts, rday) -> str:
         rest = [x for x in focus[1:] if x.stat]
         if rest:
             s = rest[0].stat
-            t += f"・{s.src} {s.gpu} 7日前比{pct(s.d7, 0)}"
+            t += f"・{s.src} {s.gpu} 1週間{pct(s.trend7, 0)}"
     elif a.stat:
         s = a.stat
-        key = s.d7 if s.d7 is not None else s.d1
-        t += f"｜{s.src} {s.gpu} 7日前比{pct(key, 0)}"
+        key = s.trend7 if s.trend7 is not None else s.d1
+        t += f"｜{s.src} {s.gpu} {'1週間' if s.trend7 is not None else '前日比'}{pct(key, 0)}"
     else:
         t += f"｜{a.title}" + ("" if a.key == "data#all" else " 取得エラー")
     if len(focus) > 1:
@@ -131,7 +131,7 @@ def make_title(day, alerts, rday) -> str:
 def regime_block(rg) -> list[str]:
     if not rg or not rg.get("per"):
         return []
-    out = ["■ 世代間の読み（7日前比・事業者の中央値）", regime_line(rg), f"→ {rg['title']}" + (f"：{rg['text']}" if rg['text'] else "")]
+    out = ["■ 世代間の読み（1週間の変化・事業者の中央値）", regime_line(rg), f"→ {rg['title']}" + (f"：{rg['text']}" if rg['text'] else "")]
     if rg.get("extra"):
         out.append(f"  ※{rg['extra']}")
     return out + [""]
@@ -204,7 +204,7 @@ def build_markdown(stats, alerts, day, main, rday, cfg, rg=None) -> str:
         M += ["", "### 参考"] + [f"- ℹ️ {a.title} — {alert_body(a)}" for a in info[:8]]
     M.append("")
     if rg and rg.get("per"):
-        M += ["### 世代間の読み（7日前比・事業者の中央値）",
+        M += ["### 世代間の読み（1週間の変化・事業者の中央値）",
               "| " + " | ".join(rg["per"]) + " |", "|" + "--:|" * len(rg["per"]),
               "| " + " | ".join(pct(x) for x in rg["per"].values()) + " |", "",
               f"**{rg['title']}**" + (f" — {rg['text']}" if rg["text"] else "") + (f"（{rg['extra']}）" if rg.get("extra") else ""), ""]
