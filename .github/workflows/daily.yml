@@ -1,0 +1,64 @@
+name: GPU価格 日報
+
+on:
+  schedule:
+    - cron: "7 23 * * *"   # 毎日 08:07 JST（= 23:07 UTC）。GitHub側の混雑で数十分遅れることがあります
+  workflow_dispatch:         # Actions画面の「Run workflow」で手動実行
+    inputs:
+      force:
+        description: "同じ日でも日報を再送する"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # 取得データとダッシュボードをリポジトリに保存
+  issues: write     # 日報Issueの作成・前日分のクローズ
+
+concurrency:
+  group: gpu-price-watch
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 価格取得・日報送信
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # データ取得（未設定のものは自動スキップ）
+          VAST_API_KEY: ${{ secrets.VAST_API_KEY }}
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          # 通知先（設定したものだけに送信）
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python run.py ${{ inputs.force && '--force' || '' }}
+
+      - name: データを保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data docs
+          [ -f REPORT.md ] && git add REPORT.md
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "daily: $(TZ=Asia/Tokyo date +%F)"
+          git pull --rebase --autostash
+          git push

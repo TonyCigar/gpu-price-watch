@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUレンタル価格ウォッチ</title>
+<style>
+.gw{color-scheme:light;
+  --page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);--wash:rgba(11,11,11,.04);--chip:#efefef;
+  --c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;--c8:#ec4647;
+  --down:#2370cd;--up:#dc3c3d;--mid:#efefef;--strong:#fff;--warn:#fbb315}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .gw{color-scheme:dark;
+  --page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--wash:rgba(255,255,255,.05);--chip:#2a2a2a;
+  --c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;--c8:#eb6263;
+  --down:#519ced;--up:#eb6263;--mid:#383838;--strong:#fff}}
+:root[data-theme="dark"] .gw{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--wash:rgba(255,255,255,.05);--chip:#2a2a2a;
+  --c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;--c8:#eb6263;--down:#519ced;--up:#eb6263;--mid:#383838;--strong:#fff}
+body{margin:0}
+.gw{background:var(--page);color:var(--ink);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;font-size:14px;line-height:1.55;padding:20px clamp(12px,3vw,36px) 56px}
+.gw *{box-sizing:border-box}
+.gw [hidden]{display:none!important}
+.gw-wrap{max-width:1180px;margin:0 auto}
+.gw h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.01em}
+.gw-meta{color:var(--ink2);font-size:12.5px;margin:2px 0 16px}
+.gw h2{font-size:15px;margin:28px 0 10px;font-weight:650}
+.gw h2 small{font-weight:400;color:var(--ink2);font-size:12px;margin-left:8px}
+.gw-card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:16px 18px}
+.gw-banner{display:flex;gap:8px;align-items:center;border:1px solid var(--ring);border-left:4px solid var(--warn);background:var(--surface);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.gw-hero h3{font-size:clamp(20px,3.2vw,26px);line-height:1.3;margin:0 0 6px;font-weight:700}
+.gw-hero p{margin:0;color:var(--ink2)}
+.gw-temp{margin-top:16px}
+.gw-temp .bar{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px;background:var(--surface)}
+.gw-temp .bar span{display:block;height:100%}
+.gw-temp .lab{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.gw-temp .lab b{color:var(--ink);font-weight:650;margin-left:2px}
+.gw-level{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.gw-level::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lv3{background:#dc3c3d;color:#fff}.lv2{background:#fbb315;color:#0b0b0b}.lv0{background:#0aac23;color:#fff}
+.gw-algrp{font-size:12px;color:var(--ink2);margin:16px 0 4px;font-weight:600}
+summary.gw-algrp{cursor:pointer;font-weight:600}
+.gw-al{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 12px;border-radius:8px;border-left:4px solid var(--x);background:var(--wash);margin-top:6px;cursor:pointer}
+.gw-al:hover{background:var(--chip)}.gw-al:focus-visible{outline:2px solid var(--ink)}
+.gw-al .t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:650;font-size:13.5px}
+.gw-al .c{font-size:11px;font-weight:600;border:1px solid var(--ring);border-radius:999px;padding:0 7px;background:var(--surface)}
+.gw-al .b{margin-top:2px;color:var(--ink2);font-size:12.5px}
+.gw-err{margin-top:12px;font-size:12.5px;color:var(--ink)}
+.gw-reg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.gw-reg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gw-reg-tile{all:unset;box-sizing:border-box;display:block;border-radius:10px;padding:10px 12px;cursor:pointer}
+.gw-reg-tile:focus-visible{outline:2px solid var(--ink)}
+.gw-reg-tile .g{font-size:12.5px;font-weight:650}
+.gw-reg-tile .x{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.gw-reg-tile .s{font-size:11.5px}
+.gw-reg-read{margin-top:14px;font-size:14px}
+.gw-reg-read b{font-size:15px}
+.gw-reg-read p{margin:4px 0 0;color:var(--ink2);font-size:13px}
+.gw-err::before{content:"⚠ ";color:var(--warn)}
+/* GPUカード */
+.gw-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+.gw-gpu{display:flex;flex-direction:column;gap:10px}
+.gw-gpu header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gw-gpu header b{font-size:20px;font-weight:700}
+.gw-trend{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--ring);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.gw-trend i{font-style:normal;font-size:10px}
+.t-down i{color:var(--down)} .t-up i{color:var(--up)} .t-flat i{color:var(--ink2)}
+.gw-cheap{font-size:12px;color:var(--ink2)}
+.gw-cheap b{display:block;color:var(--ink);font-size:24px;font-weight:650;line-height:1.2}
+.gw-cheap em{font-style:normal;color:var(--ink);margin-left:6px;font-size:13px}
+.gw-rows{display:flex;flex-direction:column;border-top:1px solid var(--grid)}
+.gw-row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px minmax(0,1fr) auto 52px;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--grid);cursor:pointer;border-radius:6px}
+.gw-row:hover,.gw-row:focus-visible{background:var(--wash)}
+.gw-row:focus-visible{outline:2px solid var(--c1);outline-offset:1px}
+.gw-row[aria-current="true"]{background:var(--chip)}
+.gw-key{display:block;width:12px;border-top:3px solid;border-radius:2px}
+.gw-row .nm{font-size:12.5px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.gw-row .nm small{display:block;color:var(--ink2);font-size:11px}
+.gw-row .px{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;font-size:13px}
+.gw-row .px small{display:block;font-weight:400;font-size:11.5px}
+.dn{color:var(--ink)} .dn::before{content:"▼";color:var(--down);font-size:9px;margin-right:2px}
+.up{color:var(--ink)} .up::before{content:"▲";color:var(--up);font-size:9px;margin-right:2px}
+/* 変化マップ */
+.gw-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ring);border-radius:9px;overflow:hidden;background:var(--surface)}
+.gw-seg button{font:inherit;font-size:12.5px;color:var(--ink2);background:transparent;border:0;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.gw-seg button[aria-pressed="true"]{color:var(--ink);background:var(--chip);font-weight:600}
+.gw-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.gw-heat{overflow-x:auto}
+.gw-heat table{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}
+.gw-heat th{font-size:12px;color:var(--ink2);font-weight:500;padding:4px 6px;text-align:center;white-space:nowrap}
+.gw-heat th.rh{text-align:left;width:30%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.3}
+.gw-heat td{padding:0}
+.gw-cell{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:10px 2px;border-radius:7px;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.gw-cell:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.gw-cell[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.gw-cell.na{color:var(--ink2);font-weight:400;cursor:default;background:transparent}
+.gw-scale{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--ink2)}
+.gw-scale span{display:inline-block;padding:2px 7px;border-radius:5px;color:var(--ink)}
+/* 詳細 */
+.gw-detail header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.gw-detail header h3{margin:0;font-size:16px;font-weight:650}
+.gw-explain{margin:10px 0 4px;font-size:13.5px}
+.gw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0 6px}
+.gw-kpi{border:1px solid var(--grid);border-radius:10px;padding:8px 10px}
+.gw-kpi .k{font-size:11.5px;color:var(--ink2)}
+.gw-kpi .v{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.gw-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2);margin:6px 0 2px}
+.gw-legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.gw-chart{position:relative;margin-top:4px}
+.gw-chart svg{display:block;width:100%;height:280px;overflow:visible}
+.gw-sub{font-size:13px;font-weight:600;margin:22px 0 2px}
+.gw-tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--ring);border-radius:9px;padding:8px 10px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);min-width:150px;display:none;z-index:2}
+.gw-tip .d{color:var(--ink2);margin-bottom:4px}
+.gw-tip .r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.gw-tip .r i{width:12px;border-top:2px solid}
+.gw-tip .r b{font-variant-numeric:tabular-nums;font-weight:650}
+.gw-tip .r span{color:var(--ink2)}
+/* 見方・表 */
+.gw details summary{cursor:pointer;font-weight:600}
+.gw dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0 0;font-size:13px}
+.gw dt{font-weight:600}.gw dd{margin:0;color:var(--ink2)}
+.gw-table{overflow-x:auto;margin-top:12px}
+.gw-table table{border-collapse:collapse;width:100%;font-size:12.5px}
+.gw-table th{color:var(--ink2);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--axis);white-space:nowrap}
+.gw-table th:nth-child(-n+2),.gw-table td:nth-child(-n+2){text-align:left}
+.gw-table td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gw-table tbody tr{cursor:pointer}.gw-table tbody tr:hover{background:var(--wash)}
+.gw-table tr.stale td{color:var(--ink2)}
+.gw-pill{display:inline-block;font-size:10.5px;border:1px solid var(--ring);border-radius:999px;padding:0 6px;margin-left:6px;color:var(--ink)}
+.gw-foot{color:var(--ink2);font-size:12px;margin-top:24px}
+@media (max-width:520px){.gw-cell{font-size:12px;padding:9px 1px}.gw-heat th{font-size:11.5px;padding:4px 2px}.gw-hero h3{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="gw"><div class="gw-wrap">
+  <h1>GPUレンタル価格ウォッチ</h1>
+  <div class="gw-meta" id="gw-meta"></div>
+  <div class="gw-banner" id="gw-mock" hidden><span aria-hidden="true">⚠</span><span>サンプル表示：架空のデータです（実際の価格ではありません）</span></div>
+  <div class="gw-banner" id="gw-jserr" hidden></div>
+
+  <section class="gw-card gw-hero" id="gw-hero" aria-labelledby="gw-head">
+    <span class="gw-level" id="gw-level"></span>
+    <h3 id="gw-head"></h3><p id="gw-subline"></p>
+    <div id="gw-alerts"></div>
+    <div class="gw-temp" id="gw-temp"></div>
+      </section>
+
+  <h2 id="gw-regime-h">世代間の読み<small>GPUごとの7日前比（事業者の中央値）の組み合わせから自動判定</small></h2>
+  <section class="gw-card" id="gw-regime"></section>
+
+  <h2 id="gw-cards-h">GPU別の状況<small>行を押すと下に詳細</small></h2>
+  <div class="gw-cards" id="gw-cards"></div>
+
+  <h2 id="gw-heat-h">どこが動いたか<small>色が濃いほど大きく動いた（青＝値下がり・赤＝値上がり）</small></h2>
+  <div class="gw-card">
+    <div class="gw-tools"><span class="gw-seg" id="gw-metric">
+      <button data-v="d1" aria-pressed="false">前日比</button><button data-v="d7" aria-pressed="true">7日前比</button><button data-v="d28" aria-pressed="false">28日前比</button><button data-v="gap" aria-pressed="false">移動平均の乖離</button>
+    </span></div>
+    <div class="gw-heat" id="gw-heat"></div>
+    <div class="gw-scale" id="gw-scale"></div>
+  </div>
+
+  <h2 id="gw-detail-h">詳しく見る</h2>
+  <section class="gw-card gw-detail" id="gw-detail">
+    <header><h3 id="gw-dtitle"></h3><span id="gw-dtrend"></span></header>
+    <p class="gw-explain" id="gw-explain"></p>
+    <div class="gw-kpis" id="gw-kpis"></div>
+    <div class="gw-tools" style="margin:12px 0 0"><span class="gw-seg" id="gw-range">
+      <button data-v="30" aria-pressed="false">30日</button><button data-v="90" aria-pressed="true">90日</button><button data-v="100000" aria-pressed="false">全期間</button>
+    </span></div>
+    <div class="gw-legend" id="gw-legA"></div>
+    <div class="gw-chart" id="gw-chartA"><svg role="img"></svg><div class="gw-tip"></div></div>
+    <div class="gw-sub" id="gw-subB"></div>
+    <div class="gw-legend" id="gw-legB"></div>
+    <div class="gw-chart" id="gw-chartB"><svg role="img"></svg><div class="gw-tip"></div></div>
+  </section>
+
+  <h2>この画面の見方</h2>
+  <details class="gw-card"><summary>用語と判定のしかた</summary>
+    <dl>
+      <dt>日次値</dt><dd>1日（日本時間<span class="gw-hr"></span>時締めの24時間）の価格。Nebius・AWSは24時間の平均、Vast.ai・Azure・RunPodは毎朝の取得値。単位はUSD/GPU時</dd>
+      <dt>7日線・28日線</dt><dd>日次値の7日・28日移動平均。7日線が28日線より下なら、短期的に安くなっている</dd>
+      <dt>乖離</dt><dd>7日線 ÷ 28日線 − 1</dd>
+      <dt>下落基調／上昇基調</dt><dd>7日線が28日線より<span class="gw-band"></span>%以上低く、かつ7日線が1週間前より下がっていれば「下落基調」（上昇は逆）。それ以外は「横ばい」</dd>
+      <dt>同時多発</dt><dd>2事業者以上・3つ以上の「事業者×GPU」で、同時に7日前比が大きく動いた状態</dd>
+      <dt>スポット／割込み入札</dt><dd>余った容量を安く貸す枠。途中で止められることがある。長期契約やオンデマンド定価とは別の市場</dd>
+      <dt>Vast.ai の中央値</dt><dd>出品価格の中央値（8GPUの出品は8票）。出品者の顔ぶれでも動くので、供給GPU数と合わせて見る</dd>
+    </dl>
+  </details>
+
+  <h2>すべての系列</h2>
+  <details class="gw-card" id="gw-all"><summary>一覧を開く（地域別・統計量別を含む）</summary>
+    <div class="gw-tools" style="margin-top:12px"><span class="gw-seg" id="gw-scope"><button data-v="main" aria-pressed="true">代表系列</button><button data-v="all" aria-pressed="false">すべて</button><button data-v="flag" aria-pressed="false">注目のみ</button></span></div>
+    <div class="gw-table"><table><thead><tr><th>GPU</th><th>系列</th><th>当日</th><th>前日比</th><th>7日前比</th><th>28日前比</th><th>7日線</th><th>7日線の週間変化</th><th>28日線</th><th>乖離</th></tr></thead><tbody id="gw-tbody"></tbody></table></div>
+  </details>
+  <div class="gw-foot" id="gw-foot"></div>
+</div></div>
+<script id="gw-data" type="application/json">__DATA__</script>
+<script>
+(function () {
+const $ = id => document.getElementById(id);
+window.addEventListener('error', e => { const b = $('gw-jserr'); b.hidden = false; b.textContent = '表示エラー: ' + e.message; });
+const D = JSON.parse($('gw-data').textContent);
+const usd = x => x == null ? '—' : '$' + x.toFixed(2);
+const pct = (x, d = 1) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x * 100).toFixed(d) + '%';
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const md = iso => iso.slice(5).replace('-', '/');
+const signCls = x => x == null ? '' : x < 0 ? 'dn' : x > 0 ? 'up' : '';
+const byKey = Object.fromEntries(D.series.map(s => [s.key, s]));
+const mains = D.series.filter(s => s.main);
+const kindIdx = k => { const i = D.kindOrder.indexOf(k); return i < 0 ? 7 : i; };
+const color = s => `var(--c${kindIdx(s.kind) + 1})`;
+const TREND = { down: ['▼', '下落基調', 't-down'], up: ['▲', '上昇基調', 't-up'], flat: ['→', '横ばい', 't-flat'] };
+const trendChip = (t, extra) => { const c = el('span', { class: 'gw-trend ' + (TREND[t] ? TREND[t][2] : 't-flat') }); c.append(el('i', { 'aria-hidden': 'true' }, TREND[t] ? TREND[t][0] : '·'), document.createTextNode((TREND[t] ? TREND[t][1] : '判定待ち') + (extra || ''))); return c; };
+const state = { sel: null, metric: 'd7', range: 90, scope: 'main' };
+
+// ---- ヘッダー・今日の結論 ----
+$('gw-meta').textContent = `${D.rday.replaceAll('-', '/')} の日報（日本時間${D.hour}時締め）・更新 ${D.generated}`;
+document.querySelectorAll('.gw-hr').forEach(e => e.textContent = D.hour);
+document.querySelectorAll('.gw-band').forEach(e => e.textContent = Math.round(D.trendBand * 100));
+$('gw-mock').hidden = !D.mock;
+$('gw-head').textContent = D.headline;
+$('gw-subline').textContent = D.subline;
+(function temp() {
+  const live = mains.filter(s => !s.stale);
+  const c = { down: 0, flat: 0, up: 0 }; let na = 0;
+  live.forEach(s => s.trend ? c[s.trend]++ : na++);
+  const total = c.down + c.flat + c.up;
+  const box = $('gw-temp'); if (!live.length) return;
+  box.append(el('div', { class: 'gw-cheap' }, `市場の地合い（代表${live.length}系列のトレンド判定）`));
+  const bar = el('div', { class: 'bar', role: 'img', 'aria-label': `下落基調${c.down}、横ばい${c.flat}、上昇基調${c.up}` });
+  [['down', 'var(--down)'], ['flat', 'var(--axis)'], ['up', 'var(--up)']].forEach(([k, col]) => { if (c[k]) { const s = el('span'); s.style.flex = c[k]; s.style.background = col; bar.append(s); } });
+  if (total) box.append(bar);
+  const lab = el('div', { class: 'lab' });
+  [['down', '▼ 下落基調'], ['flat', '→ 横ばい'], ['up', '▲ 上昇基調']].forEach(([k, t]) => { const s = el('span', {}, t); s.append(el('b', {}, String(c[k]))); lab.append(s); });
+  if (na) lab.append(el('span', {}, `判定待ち（履歴不足） ${na}`));
+  box.append(lab);
+})();
+
+// ---- アラート一覧 ----
+function renderAlerts() {
+  const LV = { 3: ['要警戒', 'lv3'], 2: ['注意', 'lv2'], 1: ['平常', 'lv0'], 0: ['平常', 'lv0'] };
+  const lv = $('gw-level'); lv.className = 'gw-level ' + LV[D.level][1]; lv.textContent = LV[D.level][0];
+  const COL = { 3: '#dc3c3d', 2: '#fbb315', 1: 'var(--axis)' }, NAME = { 3: '要警戒', 2: '注意', 1: '参考' };
+  const box = $('gw-alerts'); box.replaceChildren();
+  const groups = [
+    ['今日のアラート（新規・悪化）', D.alerts.filter(a => a.level >= 2 && a.status !== 'ongoing')],
+    ['継続中', D.alerts.filter(a => a.level >= 2 && a.status === 'ongoing')],
+    ['参考', D.alerts.filter(a => a.level < 2)],
+  ];
+  const hasToday = groups[0][1].length > 0;
+  groups.forEach(([name, items], gi) => {
+    if (!items.length) return;
+    let host = box;
+    if (gi === 0) box.append(el('div', { class: 'gw-algrp' }, `${name}　${items.length}件`));
+    else {  // 継続中・参考は畳む（新しい動きが無い日は継続中を開いておく）
+      const d = el('details'); if (gi === 1 && !hasToday) d.open = true;
+      d.append(el('summary', { class: 'gw-algrp' }, `${name}　${items.length}件`)); box.append(d); host = d;
+    }
+    items.forEach((a, ai) => {
+      if (gi === 0 && ai === 5 && items.length > 5) {  // 今日のアラートは上位5件だけ見せ、残りは畳む
+        const d = el('details'); d.append(el('summary', { class: 'gw-algrp' }, `ほか${items.length - 5}件`)); box.append(d); host = d;
+      }
+      const s = byKey[a.series];
+      const b = el(s ? 'button' : 'div', s ? { class: 'gw-al', type: 'button' } : { class: 'gw-al' });
+      b.style.setProperty('--x', COL[a.eff] || 'var(--axis)');
+      if (!s) b.style.cursor = 'default';
+      const t = el('div', { class: 't' });
+      t.append(el('span', { class: 'c' }, NAME[a.eff] || '参考'), el('span', { class: 'c' }, a.status === 'new' ? '新規' : a.status === 'worse' ? `悪化・${a.days}日目` : `継続${a.days}日目`));
+      t.append(document.createTextNode(a.title + (a.price != null ? ' ' + usd(a.price) : '')));
+      b.append(t, el('div', { class: 'b' }, a.body));
+      if (s) b.onclick = () => select(s.key, true);
+      host.append(b);
+    });
+  });
+}
+
+// ---- 世代間の読み ----
+function renderRegime() {
+  const box = $('gw-regime'), R = D.regime;
+  if (!R) { $('gw-regime-h').hidden = true; box.hidden = true; return; }
+  const grid = el('div', { class: 'gw-reg-grid' });
+  const WORD = { down: '下落', up: '上昇', flat: '横ばい' };
+  for (const [g, x] of R.per) {
+    const st = cellStyle(x) || { bg: 'var(--mid)', fg: 'var(--ink)' };
+    const t = el('button', { class: 'gw-reg-tile', type: 'button', 'aria-label': `${g} 7日前比 ${pct(x)}` });
+    t.style.background = st.bg; t.style.color = st.fg;
+    t.append(el('div', { class: 'g' }, g), el('div', { class: 'x' }, pct(x)), el('div', { class: 's' }, WORD[R.state[g]] || ''));
+    t.onclick = () => { const c = $('gw-gpu-' + g); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    grid.append(t);
+  }
+  const read = el('div', { class: 'gw-reg-read' });
+  read.append(el('b', {}, '→ ' + R.title));
+  if (R.text) read.append(el('p', {}, R.text));
+  if (R.extra) read.append(el('p', {}, '※' + R.extra));
+  read.append(el('p', {}, `7日前比 ±${Math.round(R.threshold * 100)}%以上を「下落／上昇」とみなして判定。可能性の目安であり、断定ではありません。`));
+  box.replaceChildren(grid, read);
+}
+
+// ---- スパークライン ----
+function spark(xs, col, w = 84, h = 24) {
+  const s = sv('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
+  const v = xs.filter(x => x != null); if (v.length < 2) return s;
+  const lo = Math.min(...v), hi = Math.max(...v);
+  const X = i => 2 + i * (w - 6) / (xs.length - 1), Y = x => hi - lo < 1e-9 ? h / 2 : h - 3 - (x - lo) / (hi - lo) * (h - 6);
+  let d = '', pen = false, last = null;
+  xs.forEach((x, i) => { if (x == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(x).toFixed(1); pen = true; last = [X(i), Y(x)]; });
+  s.append(sv('path', { d, fill: 'none', stroke: col, 'stroke-width': 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  if (last) s.append(sv('circle', { cx: last[0], cy: last[1], r: 2.5, fill: col }));
+  return s;
+}
+
+// ---- GPU別カード ----
+function renderCards() {
+  const box = $('gw-cards'); box.replaceChildren();
+  for (const gpu of D.gpus) {
+    const ss = mains.filter(s => s.gpu === gpu && !s.stale).sort((a, b) => kindIdx(a.kind) - kindIdx(b.kind));
+    if (!ss.length) continue;
+    const card = el('article', { class: 'gw-card gw-gpu', id: 'gw-gpu-' + gpu });
+    const cnt = { down: 0, flat: 0, up: 0 }; ss.forEach(s => s.trend && cnt[s.trend]++);
+    const judged = cnt.down + cnt.flat + cnt.up;
+    let t = null; if (judged) { t = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0]; if (cnt.down === cnt.up && cnt.down >= cnt.flat) t = 'flat'; }
+    const hd = el('header'); hd.append(el('b', {}, gpu), trendChip(t, judged ? `（${cnt[t]}/${judged}系列）` : ''));
+    card.append(hd);
+    const spots = ss.filter(s => s.tier !== 'ondemand' && s.cur != null).sort((a, b) => a.cur - b.cur);
+    if (spots.length) {
+      const c = spots[0], ch = el('div', { class: 'gw-cheap' }, 'いちばん安いスポット');
+      const big = el('b', {}, usd(c.cur)); const d7 = el('em', { class: signCls(c.d7) }, `7日前比 ${pct(c.d7)}`); big.append(d7);
+      ch.append(big, document.createTextNode(`${c.kind}${c.where ? '・' + c.where : ''}${c.pctList ? `・定価の${Math.round(c.pctList * 100)}%` : ''}`));
+      card.append(ch);
+    }
+    const rows = el('div', { class: 'gw-rows' });
+    for (const s of ss) {
+      const b = el('button', { class: 'gw-row', type: 'button', 'data-key': s.key, 'aria-label': `${s.label}の詳細を表示` });
+      const k = el('span', { class: 'gw-key' }); k.style.borderColor = color(s);
+      const nm = el('span', { class: 'nm' }, s.kind); if (s.statLabel) nm.append(el('small', {}, s.statLabel + (s.n != null && s.src === 'Vast.ai' ? `・供給${s.n.toLocaleString()}GPU` : '')));
+      const px = el('span', { class: 'px' }, usd(s.cur)); px.append(el('small', { class: signCls(s.d7) }, pct(s.d7)));
+      b.append(k, nm, px, spark(s.spark, color(s), 52, 22));
+      b.onclick = () => select(s.key, true);
+      rows.append(b);
+    }
+    card.append(rows);
+    box.append(card);
+  }
+}
+
+// ---- 変化マップ ----
+const BINS = [0.05, 0.15, 0.30];
+function cellStyle(x) {
+  if (x == null) return null;
+  const a = Math.abs(x), pole = x < 0 ? 'var(--down)' : 'var(--up)';
+  if (a < BINS[0]) return { bg: 'var(--mid)', fg: 'var(--ink)' };
+  if (a < BINS[1]) return { bg: `color-mix(in srgb, ${pole} 22%, var(--surface))`, fg: 'var(--ink)' };
+  if (a < BINS[2]) return { bg: `color-mix(in srgb, ${pole} 48%, var(--surface))`, fg: 'var(--ink)' };
+  return { bg: `color-mix(in srgb, ${pole} 85%, var(--surface))`, fg: 'var(--strong)' };
+}
+function renderHeat() {
+  const kinds = [...new Set(mains.map(s => s.kind))].sort((a, b) => kindIdx(a) - kindIdx(b));
+  const t = el('table'), th = el('tr'); th.append(el('th', { class: 'rh' }, ''));
+  D.gpus.forEach(g => th.append(el('th', { scope: 'col' }, g)));
+  const thead = el('thead'); thead.append(th); t.append(thead);
+  const tb = el('tbody');
+  for (const k of kinds) {
+    const tr = el('tr'), rh = el('th', { class: 'rh', scope: 'row' });
+    const key = el('span', { class: 'gw-key' }); key.style.cssText = `display:inline-block;vertical-align:middle;margin-right:6px;border-color:var(--c${kindIdx(k) + 1})`;
+    rh.append(key, document.createTextNode(k)); tr.append(rh);
+    for (const g of D.gpus) {
+      const s = mains.find(x => x.kind === k && x.gpu === g && !x.stale), td = el('td');
+      const x = s ? s[state.metric] : null, st = cellStyle(x);
+      if (!s || !st) { td.append(el('span', { class: 'gw-cell na' }, s ? '履歴不足' : '—')); }
+      else {
+        const b = el('button', { class: 'gw-cell', type: 'button', 'aria-current': String(s.key === state.sel), 'aria-label': `${s.label} ${pct(x)}` }, pct(x, state.metric === 'd1' ? 1 : 0));
+        b.style.background = st.bg; b.style.color = st.fg; b.onclick = () => select(s.key, true); td.append(b);
+      }
+      tr.append(td);
+    }
+    tb.append(tr);
+  }
+  t.append(tb); $('gw-heat').replaceChildren(t);
+  const sc = $('gw-scale'); sc.replaceChildren(el('span', { style: 'padding-left:0' }, '凡例'));
+  [[-0.4, '−30%以下'], [-0.2, '−15〜30%'], [-0.1, '−5〜15%'], [0, '±5%未満'], [0.1, '+5〜15%'], [0.2, '+15〜30%'], [0.4, '+30%以上']].forEach(([v, l]) => { const s = cellStyle(v), e = el('span', {}, l); e.style.background = s.bg; e.style.color = s.fg; sc.append(e); });
+}
+
+// ---- 折れ線チャート（共通） ----
+function lineChart(box, { dates, lines, aria }) {
+  const svg = box.querySelector('svg'), tip = box.querySelector('.gw-tip');
+  svg.replaceChildren(); tip.style.display = 'none';
+  const W = svg.clientWidth || 760, H = 280, labels = W >= 520 && lines.length <= 4;
+  const m = { l: 50, r: labels ? 104 : 14, t: 12, b: 28 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('aria-label', aria);
+  const n = dates.length, vals = lines.flatMap(l => l.vals).filter(v => v != null);
+  if (!n || !vals.length) return;
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo || hi * 0.1 || 1) * 0.12; lo = Math.max(0, lo - pad); hi += pad;
+  const X = i => m.l + (n < 2 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (n - 1));
+  const Y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(f => f * p).find(f => f >= raw);
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
+    svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--grid)', 'stroke-width': 1 }));
+    const t = sv('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--ink2)' }); t.textContent = '$' + v.toFixed(step < 1 ? 2 : 0); svg.append(t);
+  }
+  svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1 }));
+  const ticks = Math.max(2, Math.min(6, Math.floor((W - m.l - m.r) / 80), n));
+  for (let j = 0; j < ticks; j++) { const i = Math.round(j * (n - 1) / Math.max(1, ticks - 1)); const t = sv('text', { x: X(i), y: H - m.b + 18, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--ink2)' }); t.textContent = md(dates[i]); svg.append(t); }
+  const ends = [];
+  for (const l of lines) {
+    let d = '', pen = false, last = null;
+    l.vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; last = [i, v]; });
+    if (!d) continue;
+    const a = { d, fill: 'none', stroke: l.color, 'stroke-width': l.w || 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+    if (l.dash) a['stroke-dasharray'] = l.dash; if (l.op) a['stroke-opacity'] = l.op;
+    svg.append(sv('path', a));
+    if (last && l.end !== false) { svg.append(sv('circle', { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: l.color, stroke: 'var(--surface)', 'stroke-width': 2 })); ends.push({ name: l.short || l.name, v: last[1], y: Y(last[1]), x: X(last[0]) }); }
+  }
+  if (labels && ends.length <= 4) {
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    for (const e of ends) { const t = sv('text', { x: e.x + 9, y: e.y + 4, 'font-size': 11, fill: 'var(--ink)' }); t.textContent = `${e.name} ${usd(e.v)}`; svg.append(t); }
+  }
+  const hair = sv('line', { y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' }); svg.append(hair);
+  const dots = lines.map(l => { const c = sv('circle', { r: 4, fill: l.color, stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }); svg.append(c); return c; });
+  const hit = sv('rect', { x: m.l - 6, y: m.t, width: W - m.l - m.r + 12, height: H - m.t - m.b, fill: 'transparent', tabindex: 0 }); svg.append(hit);
+  let cur = n - 1;
+  const show = i => {
+    hair.setAttribute('x1', X(i)); hair.setAttribute('x2', X(i)); hair.setAttribute('visibility', 'visible');
+    tip.replaceChildren(el('div', { class: 'd' }, dates[i].replaceAll('-', '/')));
+    lines.forEach((l, j) => {
+      const v = l.vals[i]; if (v == null) { dots[j].setAttribute('visibility', 'hidden'); return; }
+      dots[j].setAttribute('cx', X(i)); dots[j].setAttribute('cy', Y(v)); dots[j].setAttribute('visibility', 'visible');
+      const r = el('div', { class: 'r' }), k = el('i'); k.style.borderColor = l.color; if (l.dash) k.style.borderTopStyle = 'dashed';
+      r.append(k, el('b', {}, usd(v)), el('span', {}, l.name)); tip.append(r);
+    });
+    tip.style.display = 'block';
+    const px = X(i) / W * svg.clientWidth, w = tip.offsetWidth;
+    tip.style.left = Math.max(0, px + 14 + w > svg.clientWidth ? px - w - 14 : px + 14) + 'px'; tip.style.top = '8px';
+  };
+  const hide = () => { tip.style.display = 'none'; hair.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
+  hit.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * W / r.width; cur = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / ((W - m.l - m.r) / Math.max(1, n - 1))))); show(cur); });
+  hit.addEventListener('pointerleave', hide); hit.addEventListener('focus', () => show(cur)); hit.addEventListener('blur', hide);
+  hit.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { cur = Math.max(0, cur - 1); show(cur); } if (e.key === 'ArrowRight') { cur = Math.min(n - 1, cur + 1); show(cur); } });
+}
+function legend(box, lines) {
+  box.replaceChildren();
+  lines.forEach(l => { const s = el('span'), i = el('i'); i.style.borderColor = l.color; if (l.dash) i.style.borderTopStyle = 'dashed'; if (l.op) i.style.opacity = l.op; s.append(i, document.createTextNode(l.name)); box.append(s); });
+}
+
+// ---- 詳細 ----
+function explain(s) {
+  const parts = [];
+  let a = `現在 ${usd(s.cur)}`;
+  if (s.where && s.statLabel.includes('最安')) a += `（${s.where}）`;
+  if (s.pctList) a += `、オンデマンド定価の${Math.round(s.pctList * 100)}%`;
+  parts.push(a + `。前日比 ${pct(s.d1)}、1週間で ${pct(s.d7)}、4週間で ${pct(s.d28)}。`);
+  if (s.ma7 != null && s.ma28 != null) {
+    const dir = s.gap < 0 ? '下回っています' : s.gap > 0 ? '上回っています' : 'ほぼ同じです';
+    let b = `7日線（${usd(s.ma7)}）は28日線（${usd(s.ma28)}）を${s.gap ? Math.abs(s.gap * 100).toFixed(1) + '%' : ''}${dir}`;
+    if (s.ma7w != null) b += `。7日線そのものは1週間で${pct(s.ma7w)}${s.ma7w < 0 ? 'と下向き' : s.ma7w > 0 ? 'と上向き' : ''}`;
+    parts.push(b + (s.trend ? `。判定は「${TREND[s.trend][1]}」。` : '。'));
+  } else parts.push('28日線は、履歴が4週間ほど貯まると表示されます。');
+  if (s.cross === 'down') parts.push('直近で7日線が28日線を下抜けしました。');
+  if (s.cross === 'up') parts.push('直近で7日線が28日線を上抜けしました。');
+  if (s.n != null && s.src === 'Vast.ai') parts.push(`出品中の供給GPU数は${s.n.toLocaleString()}（7日前比 ${pct(s.nd7, 0)}）。`);
+  if (s.stale) parts.push('※当日分が取得できていないため、前日までの値です。');
+  return parts.join('');
+}
+function renderDetail() {
+  const s = byKey[state.sel]; if (!s) return;
+  $('gw-dtitle').textContent = s.label;
+  $('gw-dtrend').replaceChildren(trendChip(s.trend));
+  $('gw-explain').textContent = explain(s);
+  const k = $('gw-kpis'); k.replaceChildren();
+  [['当日', usd(s.cur)], ['前日比', pct(s.d1)], ['7日前比', pct(s.d7)], ['28日前比', pct(s.d28)], ['7日線', usd(s.ma7)], ['28日線', usd(s.ma28)]]
+    .forEach(([a, b]) => { const d = el('div', { class: 'gw-kpi' }); d.append(el('div', { class: 'k' }, a), el('div', { class: 'v' }, b)); k.append(d); });
+  // A: この系列の日次値と移動平均
+  const N = s.v.length, from = Math.max(0, N - state.range);
+  const datesA = [...Array(N - from).keys()].map(i => addDays(s.start, from + i));
+  const col = color(s);
+  const LA = [
+    { name: '日次値', short: '日次', vals: s.v.slice(from), color: col, w: 1.5, op: 0.5, end: true },
+    { name: '7日線', short: '7日線', vals: s.m7.slice(from), color: col, w: 2.75 },
+    { name: '28日線', short: '28日線', vals: s.m28.slice(from), color: 'var(--ink2)', w: 2, dash: '5 4' },
+  ];
+  legend($('gw-legA'), LA);
+  lineChart($('gw-chartA'), { dates: datesA, lines: LA, aria: `${s.label}の日次値と移動平均` });
+  // B: 同じGPUの事業者比較
+  const peers = mains.filter(x => x.gpu === s.gpu).sort((a, b) => kindIdx(a.kind) - kindIdx(b.kind));
+  const all = new Set(); peers.forEach(p => p.v.forEach((_, i) => all.add(addDays(p.start, i))));
+  let datesB = [...all].sort(); datesB = datesB.slice(Math.max(0, datesB.length - state.range));
+  const LB = peers.map(p => { const idx = Object.fromEntries(p.v.map((v, i) => [addDays(p.start, i), v])); return { name: p.kind + (p.statLabel ? ' ' + p.statLabel : ''), short: p.src, vals: datesB.map(d => idx[d] ?? null), color: color(p), w: p.key === s.key ? 2.75 : 1.75 }; });
+  $('gw-subB').textContent = `${s.gpu}：事業者ごとの日次値（いま見ている系列は太線）`;
+  legend($('gw-legB'), LB);
+  lineChart($('gw-chartB'), { dates: datesB, lines: LB, aria: `${s.gpu}の事業者別日次値` });
+}
+
+// ---- 全系列の表 ----
+function renderTable() {
+  const rows = D.series.filter(s => state.scope === 'all' ? true : state.scope === 'flag' ? s.flags.length : s.main)
+    .sort((a, b) => a.order - b.order || kindIdx(a.kind) - kindIdx(b.kind) || a.label.localeCompare(b.label, 'ja'));
+  const tb = $('gw-tbody'); tb.replaceChildren();
+  for (const s of rows) {
+    const tr = el('tr', { tabindex: 0 }); if (s.stale) tr.classList.add('stale');
+    const nm = el('td'); const k = el('span', { class: 'gw-key' }); k.style.cssText = `display:inline-block;vertical-align:middle;margin-right:6px;border-color:${color(s)}`;
+    nm.append(k, document.createTextNode(s.short)); if (s.flags.length) nm.append(el('span', { class: 'gw-pill' }, '● 注目')); if (s.stale) nm.append(el('span', { class: 'gw-pill' }, '更新なし'));
+    const td = x => el('td', { class: signCls(x) }, pct(x));
+    tr.append(el('td', {}, s.gpu), nm, el('td', {}, usd(s.cur) + (s.where && s.statLabel.includes('最安') ? ` (${s.where})` : '')), td(s.d1), td(s.d7), td(s.d28), el('td', {}, usd(s.ma7)), td(s.ma7w), el('td', {}, usd(s.ma28)), td(s.gap));
+    tr.onclick = () => select(s.key, true); tr.onkeydown = e => { if (e.key === 'Enter') select(s.key, true); };
+    tb.append(tr);
+  }
+}
+
+// ---- 操作 ----
+function select(key, scroll) {
+  state.sel = key;
+  document.querySelectorAll('.gw-row').forEach(b => b.setAttribute('aria-current', String(b.dataset.key === key)));
+  renderHeat(); renderDetail();
+  if (scroll) { const r = $('gw-detail-h').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.5) $('gw-detail-h').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+const seg = (id, key, conv, after) => $(id).querySelectorAll('button').forEach(b => b.onclick = () => { $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); state[key] = conv(b.dataset.v); after(); });
+seg('gw-metric', 'metric', v => v, renderHeat);
+seg('gw-range', 'range', v => +v, renderDetail);
+seg('gw-scope', 'scope', v => v, renderTable);
+$('gw-foot').textContent = 'データ: Nebius・Azure（公開API）、Vast.ai・RunPod・AWS（APIキー設定時）。スポット価格は余剰容量の価格で、長期契約・オンデマンド定価とは別の市場です。投資判断の参考情報であり、正確性は保証されません。';
+
+const toMain = s => s && (s.main ? s : mains.find(m => m.gpu === s.gpu && m.src === s.src && m.tier === s.tier) || s);
+const top = D.alerts.map(a => byKey[a.series]).filter(Boolean)[0];
+const first = toMain(top) || mains[0] || D.series[0];
+renderAlerts();
+renderRegime(); renderCards(); renderTable();
+if (first) select(first.key, false); else renderHeat();
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderDetail, 120); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# ============================================================
+# GPU Price Watch 設定ファイル（ここだけ編集すればOK）
+# ============================================================
+
+# 日報の締め時刻（日本時間）。GitHub Actions の実行時刻（.github/workflows/daily.yml）と合わせる
+report:
+  hour_jst: 8
+
+# 日報に載せるGPU（表示順）。H100＝市場の基準価格なので先頭
+gpus: [H100, H200, B200, B300]
+
+# 世代間の読み: GPUごとの7日前比（事業者の中央値）から局面を自動判定して日報に添える
+regime:
+  threshold: 0.10      # 7日前比 ±10% 以上を「下落／上昇」とみなす
+  old: [H100]          # 旧世代（GPUの寿命・減価償却の論点）
+  china: [H200]        # 中国要因が出やすい世代
+  new: [B200, B300]    # 新世代（新規設置・次世代移行の論点）
+
+# ダッシュボードのURL（GitHub Pages。日報にリンクが付く）
+dashboard_url: "https://tonycigar.github.io/gpu-price-watch/"
+
+# ---- アラート ----
+# 毎朝の日報のタイトル先頭に、その日のレベルを付ける:
+#   🔴 要警戒 … 今日新たに出た／悪化した重大シグナルあり（スマホ通知は最優先・メールは「重要」）
+#   🟠 注意   … 注意レベルのシグナル、または重大シグナルの「継続」
+#   🟢 平常   … しきい値超えの動きなし
+# [注意, 要警戒] の2段階で指定
+alerts:
+  dod:  [0.15, 0.30]       # 前日比 ±15% で注意、±30% で要警戒
+  vs7:  [0.20, 0.35]       # 7日前比
+  vs28: [0.25, 0.40]       # 28日前比
+  zscore: [3, 5]           # 「普段の1日の値動き（過去28日の標準偏差）」の何倍か。5倍以上かつ前日比±15%以上で要警戒
+  zscore_min_move: 0.03    # ただし前日比 ±3% 未満の小さな動きは除外
+  streak_days: 5           # 5日連続の下落/上昇で注意
+  streak_min_move: 0.10    # ただし連続期間の累計が ±10% 未満なら参考扱い
+  low_high_days: 28        # 28日安値/高値の更新（参考情報）
+  ma_cross: true           # 7日線が28日線を上抜け/下抜けで注意
+  ma_cross_min_gap: 0.02   # 交差後に2%以上離れた最初の日に1回だけ出す（横ばい時の細かい交差は無視）
+  list_ratio_levels: [0.5, 0.9]  # スポットが定価の50%を割り込む／90%を超える（需給逼迫）で注意
+  supply_vs7: [0.40, 0.80] # Vast.ai の供給GPU数 7日前比
+  breadth:                 # 同時多発（要警戒）: 複数事業者・複数GPUで同時に動いた
+    threshold_vs7: -0.15   # 7日前比 −15% 以下（上昇は +15% 以上）
+    min_series: 3          # 事業者×GPUの組み合わせで3つ以上
+    min_sources: 2         # かつ2事業者以上
+  data_fail_days: 2        # 取得失敗が2日続いたら注意（値動きの見逃し防止）
+  worsen_step: 0.10        # 継続中のシグナルが10pt以上深掘りしたら「悪化」として再度アラート
+
+# ---- データ取得元 ----
+sources:
+  nebius:            # 認証不要。初回に過去30日分を自動取得（28日前比が初日から出る）
+    enabled: true
+  azure:             # 認証不要
+    enabled: true
+    skus:
+      Standard_ND96isr_H100_v5: {gpu: H100, gpus: 8}
+      Standard_ND96isr_H200_v5: {gpu: H200, gpus: 8}
+  vast:              # 要 VAST_API_KEY（無料）。未設定なら自動スキップ
+    enabled: true
+    verified_only: true
+    gpu_names:
+      H100: ["H100 SXM", "H100_SXM"]
+      H200: ["H200"]
+      B200: ["B200"]
+      B300: ["B300"]
+  runpod:            # 要 RUNPOD_API_KEY（無料）。未設定なら自動スキップ
+    enabled: true
+  aws:               # 要 AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY。未設定なら自動スキップ
+    enabled: true
+    regions: [us-east-1, us-east-2, us-west-2, eu-west-2, ap-northeast-1]
+    instances:
+      p5.48xlarge: {gpu: H100, gpus: 8}
+      p5en.48xlarge: {gpu: H200, gpus: 8}
+      p6-b200.48xlarge: {gpu: B200, gpus: 8}
+
+# 参考: オンデマンド定価（USD/GPU時）。スポットが定価の何%かを日報に表示
+# Nebius は 2026-10-01 改定後の価格
+list_prices:
+  nebius: {H100: 4.50, H200: 5.40, B200: 8.50, B300: 9.50}
+
+notify:
+  github_issue: red_only        # GitHubのIssue（メール）: true=毎日 / red_only=🔴の日だけ（予備）/ false=使わない。🔴のIssueは自分で閉じるまで残る
+  slack_mention_on_red: false   # 🔴の日にSlackで @channel を付ける
+  discord_mention_on_red: false # 🔴の日にDiscordで @everyone を付ける
+
+dashboard:
+  trend_band: 0.05     # 7日線が28日線より5%以上低く（高く）かつ向きが同じなら「下落（上昇）基調」
