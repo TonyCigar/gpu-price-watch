@@ -117,7 +117,7 @@ ts,source,gpu,region,tier,stat,price,n,product
 2026-12-01T08:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,1.4167,,gpu-rtx6000-a
 2026-12-01T08:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,1.5300,,gpu-rtx6000
 2026-12-01T09:00:00Z,nebius,B200,me-west1,spot,price,4.5000,,gpu-b200-sxm-a
-2026-12-01T09:00:00Z,nebius,B200,us-central1,spot,price,3.7000,,gpu-b200-sxm
+2026-12-01T09:00:00Z,nebius,B200,us-central1,spot,price,3.5500,,gpu-b200-sxm
 2026-12-01T09:00:00Z,nebius,B300,eu-west2,spot,price,4.2000,,gpu-b300-sxm
 2026-12-01T09:00:00Z,nebius,B300,uk-south1,spot,price,1.3000,,gpu-b300-sxm
 2026-12-01T09:00:00Z,nebius,B300,us-north1,spot,price,2.0000,,gpu-b300-sxm
