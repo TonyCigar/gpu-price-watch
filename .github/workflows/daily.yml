@@ -3,6 +3,9 @@ name: GPU価格 日報
 on:
   schedule:
     - cron: "7 23 * * *"   # 毎日 08:07 JST（= 23:07 UTC）。GitHub側の混雑で数十分遅れることがあります
+  push:                      # 設定やコードを更新したときも1回実行（データ保存のコミットでは動かない）
+    branches: [main]
+    paths-ignore: ["data/**", "docs/**", "REPORT.md"]
   workflow_dispatch:         # Actions画面の「Run workflow」で手動実行
     inputs:
       force:
