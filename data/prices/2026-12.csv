@@ -385,8 +385,8 @@ ts,source,gpu,region,tier,stat,price,n,product
 2026-12-02T05:00:00Z,nebius,B200,me-west1,spot,price,1.6500,,gpu-b200-sxm-a
 2026-12-02T05:00:00Z,nebius,B200,us-central1,spot,price,1.5400,,gpu-b200-sxm
 2026-12-02T05:00:00Z,nebius,B300,eu-west2,spot,price,8.4000,,gpu-b300-sxm
-2026-12-02T05:00:00Z,nebius,B300,uk-south1,spot,price,3.0500,,gpu-b300-sxm
-2026-12-02T05:00:00Z,nebius,B300,us-north1,spot,price,8.8000,,gpu-b300-sxm
+2026-12-02T05:00:00Z,nebius,B300,uk-south1,spot,price,2.9000,,gpu-b300-sxm
+2026-12-02T05:00:00Z,nebius,B300,us-north1,spot,price,8.9500,,gpu-b300-sxm
 2026-12-02T05:00:00Z,nebius,H100,eu-north1,spot,price,0.7900,,gpu-h100-sxm
 2026-12-02T05:00:00Z,nebius,H200,eu-north1,spot,price,0.8000,,gpu-h200-sxm
 2026-12-02T05:00:00Z,nebius,H200,eu-north2,spot,price,0.7900,,gpu-h200-sxm
@@ -395,3 +395,185 @@ ts,source,gpu,region,tier,stat,price,n,product
 2026-12-02T05:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,0.8950,,gpu-rtx6000-a
 2026-12-02T05:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.7900,,gpu-rtx6000-a
 2026-12-02T05:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,3.1500,,gpu-rtx6000
+2026-12-02T06:00:00Z,nebius,B200,me-west1,spot,price,1.6500,,gpu-b200-sxm-a
+2026-12-02T06:00:00Z,nebius,B200,us-central1,spot,price,1.5900,,gpu-b200-sxm
+2026-12-02T06:00:00Z,nebius,B300,eu-west2,spot,price,8.5000,,gpu-b300-sxm
+2026-12-02T06:00:00Z,nebius,B300,uk-south1,spot,price,2.6000,,gpu-b300-sxm
+2026-12-02T06:00:00Z,nebius,B300,us-north1,spot,price,9.3700,,gpu-b300-sxm
+2026-12-02T06:00:00Z,nebius,H100,eu-north1,spot,price,0.8300,,gpu-h100-sxm
+2026-12-02T06:00:00Z,nebius,H200,eu-north1,spot,price,0.8500,,gpu-h200-sxm
+2026-12-02T06:00:00Z,nebius,H200,eu-north2,spot,price,0.8450,,gpu-h200-sxm
+2026-12-02T06:00:00Z,nebius,H200,eu-west1,spot,price,0.9400,,gpu-h200-sxm
+2026-12-02T06:00:00Z,nebius,H200,us-central1,spot,price,1.3900,,gpu-h200-sxm
+2026-12-02T06:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,0.7900,,gpu-rtx6000-a
+2026-12-02T06:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9400,,gpu-rtx6000-a
+2026-12-02T06:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,2.7000,,gpu-rtx6000
+2026-12-02T07:00:00Z,nebius,B200,me-west1,spot,price,1.7000,,gpu-b200-sxm-a
+2026-12-02T07:00:00Z,nebius,B200,us-central1,spot,price,1.7900,,gpu-b200-sxm
+2026-12-02T07:00:00Z,nebius,B300,eu-west2,spot,price,8.5000,,gpu-b300-sxm
+2026-12-02T07:00:00Z,nebius,B300,uk-south1,spot,price,2.6000,,gpu-b300-sxm
+2026-12-02T07:00:00Z,nebius,B300,us-north1,spot,price,9.7900,,gpu-b300-sxm
+2026-12-02T07:00:00Z,nebius,H100,eu-north1,spot,price,0.8700,,gpu-h100-sxm
+2026-12-02T07:00:00Z,nebius,H200,eu-north1,spot,price,0.9000,,gpu-h200-sxm
+2026-12-02T07:00:00Z,nebius,H200,eu-north2,spot,price,0.9000,,gpu-h200-sxm
+2026-12-02T07:00:00Z,nebius,H200,eu-west1,spot,price,1.0900,,gpu-h200-sxm
+2026-12-02T07:00:00Z,nebius,H200,us-central1,spot,price,1.3900,,gpu-h200-sxm
+2026-12-02T07:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,0.7900,,gpu-rtx6000-a
+2026-12-02T07:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9400,,gpu-rtx6000-a
+2026-12-02T07:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,2.2500,,gpu-rtx6000
+2026-12-02T08:00:00Z,nebius,B200,me-west1,spot,price,1.9000,,gpu-b200-sxm-a
+2026-12-02T08:00:00Z,nebius,B200,us-central1,spot,price,1.5900,,gpu-b200-sxm
+2026-12-02T08:00:00Z,nebius,B300,eu-west2,spot,price,8.3500,,gpu-b300-sxm
+2026-12-02T08:00:00Z,nebius,B300,uk-south1,spot,price,2.9000,,gpu-b300-sxm
+2026-12-02T08:00:00Z,nebius,B300,us-north1,spot,price,10.2400,,gpu-b300-sxm
+2026-12-02T08:00:00Z,nebius,H100,eu-north1,spot,price,0.8800,,gpu-h100-sxm
+2026-12-02T08:00:00Z,nebius,H200,eu-north1,spot,price,1.1167,,gpu-h200-sxm
+2026-12-02T08:00:00Z,nebius,H200,eu-north2,spot,price,0.9000,,gpu-h200-sxm
+2026-12-02T08:00:00Z,nebius,H200,eu-west1,spot,price,1.1950,,gpu-h200-sxm
+2026-12-02T08:00:00Z,nebius,H200,us-central1,spot,price,1.4450,,gpu-h200-sxm
+2026-12-02T08:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,0.9400,,gpu-rtx6000-a
+2026-12-02T08:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.7900,,gpu-rtx6000-a
+2026-12-02T08:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,2.1000,,gpu-rtx6000
+2026-12-02T09:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T09:00:00Z,nebius,B200,us-central1,spot,price,1.6900,,gpu-b200-sxm
+2026-12-02T09:00:00Z,nebius,B300,eu-west2,spot,price,8.0333,,gpu-b300-sxm
+2026-12-02T09:00:00Z,nebius,B300,uk-south1,spot,price,3.3000,,gpu-b300-sxm
+2026-12-02T09:00:00Z,nebius,B300,us-north1,spot,price,10.6900,,gpu-b300-sxm
+2026-12-02T09:00:00Z,nebius,H100,eu-north1,spot,price,0.8950,,gpu-h100-sxm
+2026-12-02T09:00:00Z,nebius,H200,eu-north1,spot,price,1.2500,,gpu-h200-sxm
+2026-12-02T09:00:00Z,nebius,H200,eu-north2,spot,price,0.9000,,gpu-h200-sxm
+2026-12-02T09:00:00Z,nebius,H200,eu-west1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T09:00:00Z,nebius,H200,us-central1,spot,price,1.6500,,gpu-h200-sxm
+2026-12-02T09:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.2440,,gpu-rtx6000-a
+2026-12-02T09:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9400,,gpu-rtx6000-a
+2026-12-02T09:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,1.6500,,gpu-rtx6000
+2026-12-02T10:00:00Z,nebius,B200,me-west1,spot,price,1.9000,,gpu-b200-sxm-a
+2026-12-02T10:00:00Z,nebius,B200,us-central1,spot,price,1.8400,,gpu-b200-sxm
+2026-12-02T10:00:00Z,nebius,B300,eu-west2,spot,price,8.0000,,gpu-b300-sxm
+2026-12-02T10:00:00Z,nebius,B300,uk-south1,spot,price,3.3500,,gpu-b300-sxm
+2026-12-02T10:00:00Z,nebius,B300,us-north1,spot,price,11.2900,,gpu-b300-sxm
+2026-12-02T10:00:00Z,nebius,H100,eu-north1,spot,price,0.8450,,gpu-h100-sxm
+2026-12-02T10:00:00Z,nebius,H200,eu-north1,spot,price,1.1000,,gpu-h200-sxm
+2026-12-02T10:00:00Z,nebius,H200,eu-north2,spot,price,0.9250,,gpu-h200-sxm
+2026-12-02T10:00:00Z,nebius,H200,eu-west1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T10:00:00Z,nebius,H200,us-central1,spot,price,1.9000,,gpu-h200-sxm
+2026-12-02T10:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.2420,,gpu-rtx6000-a
+2026-12-02T10:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9900,,gpu-rtx6000-a
+2026-12-02T10:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,1.6450,,gpu-rtx6000
+2026-12-02T11:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T11:00:00Z,nebius,B200,us-central1,spot,price,1.8400,,gpu-b200-sxm
+2026-12-02T11:00:00Z,nebius,B300,eu-west2,spot,price,8.2667,,gpu-b300-sxm
+2026-12-02T11:00:00Z,nebius,B300,uk-south1,spot,price,3.7667,,gpu-b300-sxm
+2026-12-02T11:00:00Z,nebius,B300,us-north1,spot,price,11.7400,,gpu-b300-sxm
+2026-12-02T11:00:00Z,nebius,H100,eu-north1,spot,price,0.8200,,gpu-h100-sxm
+2026-12-02T11:00:00Z,nebius,H200,eu-north1,spot,price,0.9750,,gpu-h200-sxm
+2026-12-02T11:00:00Z,nebius,H200,eu-north2,spot,price,0.9750,,gpu-h200-sxm
+2026-12-02T11:00:00Z,nebius,H200,eu-west1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T11:00:00Z,nebius,H200,us-central1,spot,price,1.7000,,gpu-h200-sxm
+2026-12-02T11:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.3610,,gpu-rtx6000-a
+2026-12-02T11:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9400,,gpu-rtx6000-a
+2026-12-02T11:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,1.7900,,gpu-rtx6000
+2026-12-02T12:00:00Z,nebius,B200,me-west1,spot,price,1.9000,,gpu-b200-sxm-a
+2026-12-02T12:00:00Z,nebius,B200,us-central1,spot,price,1.8933,,gpu-b200-sxm
+2026-12-02T12:00:00Z,nebius,B300,eu-west2,spot,price,8.6500,,gpu-b300-sxm
+2026-12-02T12:00:00Z,nebius,B300,uk-south1,spot,price,4.0000,,gpu-b300-sxm
+2026-12-02T12:00:00Z,nebius,B300,us-north1,spot,price,12.0400,,gpu-b300-sxm
+2026-12-02T12:00:00Z,nebius,H100,eu-north1,spot,price,0.8500,,gpu-h100-sxm
+2026-12-02T12:00:00Z,nebius,H200,eu-north1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T12:00:00Z,nebius,H200,eu-north2,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T12:00:00Z,nebius,H200,eu-west1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T12:00:00Z,nebius,H200,us-central1,spot,price,1.7000,,gpu-h200-sxm
+2026-12-02T12:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.4600,,gpu-rtx6000-a
+2026-12-02T12:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9400,,gpu-rtx6000-a
+2026-12-02T12:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,1.9400,,gpu-rtx6000
+2026-12-02T13:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T13:00:00Z,nebius,B200,us-central1,spot,price,2.0000,,gpu-b200-sxm
+2026-12-02T13:00:00Z,nebius,B300,eu-west2,spot,price,8.9500,,gpu-b300-sxm
+2026-12-02T13:00:00Z,nebius,B300,uk-south1,spot,price,4.0000,,gpu-b300-sxm
+2026-12-02T13:00:00Z,nebius,B300,us-north1,spot,price,12.3400,,gpu-b300-sxm
+2026-12-02T13:00:00Z,nebius,H100,eu-north1,spot,price,0.8930,,gpu-h100-sxm
+2026-12-02T13:00:00Z,nebius,H200,eu-north1,spot,price,1.4333,,gpu-h200-sxm
+2026-12-02T13:00:00Z,nebius,H200,eu-north2,spot,price,1.6000,,gpu-h200-sxm
+2026-12-02T13:00:00Z,nebius,H200,eu-west1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T13:00:00Z,nebius,H200,us-central1,spot,price,2.0000,,gpu-h200-sxm
+2026-12-02T13:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.3740,,gpu-rtx6000-a
+2026-12-02T13:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9400,,gpu-rtx6000-a
+2026-12-02T13:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,2.3900,,gpu-rtx6000
+2026-12-02T14:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T14:00:00Z,nebius,B200,us-central1,spot,price,2.0000,,gpu-b200-sxm
+2026-12-02T14:00:00Z,nebius,B300,eu-west2,spot,price,9.2500,,gpu-b300-sxm
+2026-12-02T14:00:00Z,nebius,B300,uk-south1,spot,price,4.1500,,gpu-b300-sxm
+2026-12-02T14:00:00Z,nebius,B300,us-north1,spot,price,12.6400,,gpu-b300-sxm
+2026-12-02T14:00:00Z,nebius,H100,eu-north1,spot,price,1.0287,,gpu-h100-sxm
+2026-12-02T14:00:00Z,nebius,H200,eu-north1,spot,price,1.4500,,gpu-h200-sxm
+2026-12-02T14:00:00Z,nebius,H200,eu-north2,spot,price,1.6000,,gpu-h200-sxm
+2026-12-02T14:00:00Z,nebius,H200,eu-west1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T14:00:00Z,nebius,H200,us-central1,spot,price,2.1000,,gpu-h200-sxm
+2026-12-02T14:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.3610,,gpu-rtx6000-a
+2026-12-02T14:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.8167,,gpu-rtx6000-a
+2026-12-02T14:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,2.9900,,gpu-rtx6000
+2026-12-02T15:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T15:00:00Z,nebius,B200,us-central1,spot,price,2.0000,,gpu-b200-sxm
+2026-12-02T15:00:00Z,nebius,B300,eu-west2,spot,price,9.5600,,gpu-b300-sxm
+2026-12-02T15:00:00Z,nebius,B300,uk-south1,spot,price,4.1500,,gpu-b300-sxm
+2026-12-02T15:00:00Z,nebius,B300,us-north1,spot,price,12.9400,,gpu-b300-sxm
+2026-12-02T15:00:00Z,nebius,H100,eu-north1,spot,price,1.2000,,gpu-h100-sxm
+2026-12-02T15:00:00Z,nebius,H200,eu-north1,spot,price,1.5000,,gpu-h200-sxm
+2026-12-02T15:00:00Z,nebius,H200,eu-north2,spot,price,1.7000,,gpu-h200-sxm
+2026-12-02T15:00:00Z,nebius,H200,eu-west1,spot,price,1.3000,,gpu-h200-sxm
+2026-12-02T15:00:00Z,nebius,H200,us-central1,spot,price,2.0000,,gpu-h200-sxm
+2026-12-02T15:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.6167,,gpu-rtx6000-a
+2026-12-02T15:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.8727,,gpu-rtx6000-a
+2026-12-02T15:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,3.4400,,gpu-rtx6000
+2026-12-02T16:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T16:00:00Z,nebius,B200,us-central1,spot,price,1.9000,,gpu-b200-sxm
+2026-12-02T16:00:00Z,nebius,B300,eu-west2,spot,price,9.9400,,gpu-b300-sxm
+2026-12-02T16:00:00Z,nebius,B300,uk-south1,spot,price,4.0000,,gpu-b300-sxm
+2026-12-02T16:00:00Z,nebius,B300,us-north1,spot,price,13.0900,,gpu-b300-sxm
+2026-12-02T16:00:00Z,nebius,H100,eu-north1,spot,price,1.3333,,gpu-h100-sxm
+2026-12-02T16:00:00Z,nebius,H200,eu-north1,spot,price,1.5000,,gpu-h200-sxm
+2026-12-02T16:00:00Z,nebius,H200,eu-north2,spot,price,1.6500,,gpu-h200-sxm
+2026-12-02T16:00:00Z,nebius,H200,eu-west1,spot,price,1.4873,,gpu-h200-sxm
+2026-12-02T16:00:00Z,nebius,H200,us-central1,spot,price,2.1500,,gpu-h200-sxm
+2026-12-02T16:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.6400,,gpu-rtx6000-a
+2026-12-02T16:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,1.0065,,gpu-rtx6000-a
+2026-12-02T16:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,3.2900,,gpu-rtx6000
+2026-12-02T17:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T17:00:00Z,nebius,B200,us-central1,spot,price,2.1500,,gpu-b200-sxm
+2026-12-02T17:00:00Z,nebius,B300,eu-west2,spot,price,10.3900,,gpu-b300-sxm
+2026-12-02T17:00:00Z,nebius,B300,uk-south1,spot,price,4.0000,,gpu-b300-sxm
+2026-12-02T17:00:00Z,nebius,B300,us-north1,spot,price,13.0950,,gpu-b300-sxm
+2026-12-02T17:00:00Z,nebius,H100,eu-north1,spot,price,1.7000,,gpu-h100-sxm
+2026-12-02T17:00:00Z,nebius,H200,eu-north1,spot,price,1.8250,,gpu-h200-sxm
+2026-12-02T17:00:00Z,nebius,H200,eu-north2,spot,price,1.5000,,gpu-h200-sxm
+2026-12-02T17:00:00Z,nebius,H200,eu-west1,spot,price,1.8810,,gpu-h200-sxm
+2026-12-02T17:00:00Z,nebius,H200,us-central1,spot,price,2.0000,,gpu-h200-sxm
+2026-12-02T17:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.3400,,gpu-rtx6000-a
+2026-12-02T17:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.9225,,gpu-rtx6000-a
+2026-12-02T17:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,2.6900,,gpu-rtx6000
+2026-12-02T18:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T18:00:00Z,nebius,B200,us-central1,spot,price,2.1500,,gpu-b200-sxm
+2026-12-02T18:00:00Z,nebius,B300,eu-west2,spot,price,10.8400,,gpu-b300-sxm
+2026-12-02T18:00:00Z,nebius,B300,uk-south1,spot,price,3.7000,,gpu-b300-sxm
+2026-12-02T18:00:00Z,nebius,B300,us-north1,spot,price,13.4000,,gpu-b300-sxm
+2026-12-02T18:00:00Z,nebius,H100,eu-north1,spot,price,2.0000,,gpu-h100-sxm
+2026-12-02T18:00:00Z,nebius,H200,eu-north1,spot,price,2.2500,,gpu-h200-sxm
+2026-12-02T18:00:00Z,nebius,H200,eu-north2,spot,price,1.5000,,gpu-h200-sxm
+2026-12-02T18:00:00Z,nebius,H200,eu-west1,spot,price,2.1810,,gpu-h200-sxm
+2026-12-02T18:00:00Z,nebius,H200,us-central1,spot,price,1.8500,,gpu-h200-sxm
+2026-12-02T18:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,1.0700,,gpu-rtx6000-a
+2026-12-02T18:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.7900,,gpu-rtx6000-a
+2026-12-02T18:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,2.0900,,gpu-rtx6000
+2026-12-02T19:00:00Z,nebius,B200,me-west1,spot,price,2.0000,,gpu-b200-sxm-a
+2026-12-02T19:00:00Z,nebius,B200,us-central1,spot,price,2.0000,,gpu-b200-sxm
+2026-12-02T19:00:00Z,nebius,B300,eu-west2,spot,price,10.9900,,gpu-b300-sxm
+2026-12-02T19:00:00Z,nebius,B300,uk-south1,spot,price,3.4000,,gpu-b300-sxm
+2026-12-02T19:00:00Z,nebius,B300,us-north1,spot,price,13.7000,,gpu-b300-sxm
+2026-12-02T19:00:00Z,nebius,H100,eu-north1,spot,price,2.1500,,gpu-h100-sxm
+2026-12-02T19:00:00Z,nebius,H200,eu-north1,spot,price,2.1500,,gpu-h200-sxm
+2026-12-02T19:00:00Z,nebius,H200,eu-north2,spot,price,1.5000,,gpu-h200-sxm
+2026-12-02T19:00:00Z,nebius,H200,eu-west1,spot,price,2.3310,,gpu-h200-sxm
+2026-12-02T19:00:00Z,nebius,H200,us-central1,spot,price,2.0000,,gpu-h200-sxm
+2026-12-02T19:00:00Z,nebius,RTX PRO 6000,eu-south1,spot,price,0.7900,,gpu-rtx6000-a
+2026-12-02T19:00:00Z,nebius,RTX PRO 6000,uk-south2,spot,price,0.7900,,gpu-rtx6000-a
+2026-12-02T19:00:00Z,nebius,RTX PRO 6000,us-central1,spot,price,1.7900,,gpu-rtx6000
