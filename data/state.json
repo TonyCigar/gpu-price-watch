@@ -3,49 +3,39 @@
   "fail_days": {},
   "last_level": 2,
   "last_report_day": "2026-12-01",
-  "last_run": "2026-12-01T08:22:13Z",
+  "last_run": "2026-12-02T04:35:06Z",
   "signals": {
     "market#regime_mixed": {
       "codes": [
         "regime"
       ],
-      "last": "2026-12-01",
+      "last": "2026-12-02",
       "level": 2,
-      "mag": 0.4883,
-      "ref": null,
-      "since": "2026-12-01"
-    },
-    "nebius|B200|me-west1|spot|price|gpu-b200-sxm-a": {
-      "codes": [
-        "d1"
-      ],
-      "last": "2026-12-01",
-      "level": 3,
-      "mag": 0.4763,
-      "ref": null,
-      "since": "2026-12-01"
-    },
-    "nebius|B200|us-central1|spot|price|gpu-b200-sxm": {
-      "codes": [
-        "d1"
-      ],
-      "last": "2026-12-01",
-      "level": 2,
-      "mag": 0.1864,
-      "ref": null,
+      "mag": 0.5813,
+      "ref": {
+        "codes": [
+          "regime"
+        ],
+        "level": 2,
+        "mag": 0.4883
+      },
       "since": "2026-12-01"
     },
     "nebius|B300|eu-west2|spot|price|gpu-b300-sxm": {
-      "codes": [
-        "d1",
-        "d28",
-        "d7",
-        "ratio"
-      ],
-      "last": "2026-12-01",
-      "level": 3,
-      "mag": 0.8951,
-      "ref": null,
+      "codes": [],
+      "last": "2026-12-02",
+      "level": 1,
+      "mag": 0.5111,
+      "ref": {
+        "codes": [
+          "d1",
+          "d28",
+          "d7",
+          "ratio"
+        ],
+        "level": 3,
+        "mag": 0.8951
+      },
       "since": "2026-12-01"
     },
     "nebius|B300|uk-south1|spot|price|gpu-b300-sxm": {
@@ -53,71 +43,74 @@
         "d28",
         "d7"
       ],
-      "last": "2026-12-01",
+      "last": "2026-12-02",
       "level": 2,
-      "mag": 0.5952,
-      "ref": null,
+      "mag": 0.6505,
+      "ref": {
+        "codes": [
+          "d28",
+          "d7"
+        ],
+        "level": 2,
+        "mag": 0.5952
+      },
       "since": "2026-12-01"
     },
     "nebius|B300|us-north1|spot|price|gpu-b300-sxm": {
       "codes": [
-        "d1",
-        "d28",
         "d7"
       ],
-      "last": "2026-12-01",
-      "level": 3,
-      "mag": 0.5086,
-      "ref": null,
+      "last": "2026-12-02",
+      "level": 2,
+      "mag": 0.5271,
+      "ref": {
+        "codes": [
+          "d1",
+          "d28",
+          "d7"
+        ],
+        "level": 3,
+        "mag": 0.5086
+      },
       "since": "2026-12-01"
     },
     "nebius|H100|eu-north1|spot|price|gpu-h100-sxm": {
       "codes": [],
-      "last": "2026-12-01",
+      "last": "2026-12-02",
       "level": 1,
-      "mag": 0.3063,
-      "ref": null,
+      "mag": 0.3794,
+      "ref": {
+        "codes": [],
+        "level": 1,
+        "mag": 0.3063
+      },
       "since": "2026-12-01"
     },
     "nebius|H200|eu-north1|spot|price|gpu-h200-sxm": {
-      "codes": [
-        "d28",
-        "d7"
-      ],
-      "last": "2026-12-01",
-      "level": 2,
-      "mag": 0.3573,
-      "ref": null,
-      "since": "2026-12-01"
-    },
-    "nebius|H200|eu-north2|spot|price|gpu-h200-sxm": {
-      "codes": [
-        "d7"
-      ],
-      "last": "2026-12-01",
-      "level": 3,
-      "mag": 0.4422,
-      "ref": null,
+      "codes": [],
+      "last": "2026-12-02",
+      "level": 1,
+      "mag": 0.3808,
+      "ref": {
+        "codes": [
+          "d28",
+          "d7"
+        ],
+        "level": 2,
+        "mag": 0.3573
+      },
       "since": "2026-12-01"
     },
     "nebius|H200|eu-west1|spot|price|gpu-h200-sxm": {
       "codes": [],
-      "last": "2026-12-01",
+      "last": "2026-12-02",
       "level": 1,
-      "mag": 0.2527,
-      "ref": null,
-      "since": "2026-12-01"
-    },
-    "nebius|H200|us-central1|spot|price|gpu-h200-sxm": {
-      "codes": [
-        "d1",
-        "d28",
-        "d7"
-      ],
-      "last": "2026-12-01",
-      "level": 3,
-      "mag": 0.3653,
-      "ref": null,
+      "mag": 0.2568,
+      "ref": {
+        "codes": [],
+        "level": 1,
+        "mag": 0.2527
+      },
       "since": "2026-12-01"
     }
   },
