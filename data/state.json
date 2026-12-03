@@ -3,38 +3,41 @@
   "fail_days": {},
   "last_level": 2,
   "last_report_day": "2026-12-01",
-  "last_run": "2026-12-02T18:10:56Z",
+  "last_run": "2026-12-03T22:05:09Z",
   "signals": {
     "market#regime_mixed": {
       "codes": [
         "regime"
       ],
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "level": 2,
-      "mag": 0.5813,
+      "mag": 0.6152,
       "ref": {
         "codes": [
           "regime"
         ],
         "level": 2,
-        "mag": 0.4883
+        "mag": 0.5813
       },
       "since": "2026-12-01"
     },
+    "nebius|B200|me-west1|spot|price|gpu-b200-sxm-a": {
+      "codes": [],
+      "last": "2026-12-03",
+      "level": 1,
+      "mag": 0.0,
+      "ref": null,
+      "since": "2026-12-03"
+    },
     "nebius|B300|eu-west2|spot|price|gpu-b300-sxm": {
       "codes": [],
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "level": 1,
-      "mag": 0.5111,
+      "mag": 0.4916,
       "ref": {
-        "codes": [
-          "d1",
-          "d28",
-          "d7",
-          "ratio"
-        ],
-        "level": 3,
-        "mag": 0.8951
+        "codes": [],
+        "level": 1,
+        "mag": 0.5111
       },
       "since": "2026-12-01"
     },
@@ -43,73 +46,54 @@
         "d28",
         "d7"
       ],
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "level": 2,
-      "mag": 0.6505,
+      "mag": 0.6513,
       "ref": {
         "codes": [
           "d28",
           "d7"
         ],
         "level": 2,
-        "mag": 0.5952
+        "mag": 0.6505
       },
       "since": "2026-12-01"
     },
     "nebius|B300|us-north1|spot|price|gpu-b300-sxm": {
-      "codes": [
-        "d7"
-      ],
-      "last": "2026-12-02",
-      "level": 2,
-      "mag": 0.5271,
+      "codes": [],
+      "last": "2026-12-03",
+      "level": 1,
+      "mag": 0.4051,
       "ref": {
         "codes": [
-          "d1",
-          "d28",
           "d7"
         ],
-        "level": 3,
-        "mag": 0.5086
+        "level": 2,
+        "mag": 0.5271
       },
       "since": "2026-12-01"
     },
     "nebius|H100|eu-north1|spot|price|gpu-h100-sxm": {
       "codes": [],
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "level": 1,
-      "mag": 0.3794,
+      "mag": 0.4088,
       "ref": {
         "codes": [],
         "level": 1,
-        "mag": 0.3063
+        "mag": 0.3794
       },
       "since": "2026-12-01"
     },
     "nebius|H200|eu-north1|spot|price|gpu-h200-sxm": {
       "codes": [],
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "level": 1,
-      "mag": 0.3808,
-      "ref": {
-        "codes": [
-          "d28",
-          "d7"
-        ],
-        "level": 2,
-        "mag": 0.3573
-      },
-      "since": "2026-12-01"
-    },
-    "nebius|H200|eu-west1|spot|price|gpu-h200-sxm": {
-      "codes": [],
-      "last": "2026-12-02",
-      "level": 1,
-      "mag": 0.2568,
+      "mag": 0.3793,
       "ref": {
         "codes": [],
         "level": 1,
-        "mag": 0.2527
+        "mag": 0.3808
       },
       "since": "2026-12-01"
     }
