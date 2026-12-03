@@ -3,7 +3,7 @@
   "fail_days": {},
   "last_level": 2,
   "last_report_day": "2026-12-01",
-  "last_run": "2026-12-03T22:05:09Z",
+  "last_run": "2026-12-03T22:17:28Z",
   "signals": {
     "market#regime_mixed": {
       "codes": [
